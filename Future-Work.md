@@ -5,6 +5,9 @@ This page reports the future directions to improve Toradocu.
 * Exploit information in @param to extract preconditions.
 * Exploit information in Javadoc text blocks, for all purposes.
 
+### New Applications
+* Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? 
+
 ### Generalizability
 * Extend the experimental evaluation by applying Toradocu to more (and different) classes.
 * Consider doing a user study with people evaluating the output of
