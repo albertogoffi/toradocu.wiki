@@ -2,7 +2,7 @@ This page reports the future directions to improve Toradocu.
 
 ### New Features
 * Exploit information in @return tags.
-* Exploit information in @param and initial textual block to extract preconditions.
+* Exploit information in @param and Javadoc text blocks to extract preconditions.
 
 ### Generalizability
 * Extend the experimental evaluation applying Toradocu on more (and different) case studies.
