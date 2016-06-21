@@ -21,6 +21,7 @@ and then extend Toradocu to handle them
 * Adding patterns that match the unhandled predicates.
 * Generalize the string matching.
   Possible directions are the use of patterns instead of exact matching and NER.
+  Also, consider the use of stemming and lemmatization.
   Also consider to use different weights for different Java code elements.
   For example, this could help in case a subject matches different Java code elements.
 * Push the generalization even further: is it possible to use machine learning/AI techniques to translate predicates
