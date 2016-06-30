@@ -1,6 +1,6 @@
 ## Precision/Recall test suite
 When you modify Toradocu is important to check the effect of the change
-measuring the impact on the precision/recall.
+measuring its impact on the precision/recall.
 Toradocu already includes an automatic way to compute its precision and recall,
 given a target class and the expected output (the expected output is a text
 file.) Two examples are the test suites:
