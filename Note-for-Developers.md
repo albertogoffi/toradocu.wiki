@@ -1,5 +1,3 @@
-# Notes for Developers
-
 ## Precision/Recall test suite
 When you modify Toradocu is important to check the effect of the change
 measuring the impact on the precision/recall.
