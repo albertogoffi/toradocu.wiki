@@ -7,6 +7,12 @@ file.) Two examples are the test suites:
 * `src/test/java/org/toradocu/PrecisionRecallGuava19.java`
 * `src/test/java/org/toradocu/PrecisionRecallCommonsCollections4.java`
 
+Expected output is specified in text files, where each line has the following format:  
+`<Javadoc signature> throws <Javadoc @throws exception comment> ==> [<expected boolean condition>]`  
+Examples can be found in:
+* `src/test/resources/Guava-19`
+* `src/test/resources/CommonsCollections-4.1`
+
 To run a test suite use the command:
 `./gradlew test --tests org.toradocu.<test suite name>`  
 Example: `./gradlew test --tests org.toradocu.PrecisionRecallGuava19`
