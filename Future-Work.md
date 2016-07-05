@@ -9,7 +9,8 @@ This page reports the future directions to improve Toradocu.
 * Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? 
 
 ### Generalizability
-* Extend the experimental evaluation by applying Toradocu to more (and different) classes.
+* Extend the experimental evaluation by applying Toradocu to more (and different) classes. What are the more problematic  
+  components of Toradocu? Why translations fail? Because of the subject matching, the predicate matching, or other?
 * Consider doing a user study with people evaluating the output of
   Toradocu.  If we do this, we would want to state clear research questions
   that can only be answered via a user study.
@@ -19,10 +20,12 @@ Currently the identified predicates are translated into Java code by string matc
 We should examine predicates that are not correctly handled by Toradocu,
 and then extend Toradocu to handle them
 * Adding patterns that match the unhandled predicates.
+* What about jointly match subject and predicate? We can consider as correct match subject + predicate with minimum edit 
+  distance. 
 * Generalize the string matching.
   Possible directions are the use of patterns instead of exact matching and NER.
   Also, consider the use of stemming and lemmatization.
-  Also consider to use different weights for different Java code elements.
+  Also, consider to use different weights for different Java code elements.
   For example, this could help in case a subject matches different Java code elements.
 * Push the generalization even further: is it possible to use machine learning/AI techniques to translate predicates
   into Java code? Since we have code with documentation and tests with assertions, we could try "to learn" from it.
