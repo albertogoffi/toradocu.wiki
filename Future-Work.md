@@ -54,3 +54,6 @@ When improving Toradocu, eliminating incorrect output (increasing precision) may
 * Source code output also leads to a better test case classification (pass/fail). For example, currently Toradocu does not make a test case fail if a documented exception is thrown when it should not. Test case should fail because of the exception but it is not guaranteed by Toradocu.
 * Integrate Toradocu with a test case generator such as Randoop and
   experimentally determine how much better the combined system is.
+
+### Implementation
+* Currently a `DocumentedMethod` can be created with inconsistent parameters (e.g., with two parameters with the same index). Also a `DocumentedMethod` can have an empty String as return type even if the `DocumentedMethod` does not represent a constructor. We should add checks (and assertions?) to ensure that a `DocumentedMethod` is built in a correct way.
