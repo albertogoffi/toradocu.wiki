@@ -48,6 +48,7 @@ When improving Toradocu, eliminating incorrect output (increasing precision) may
   is worse than some known subject + predicate pair's edit distance.)
 * Match against Javadoc in addition to variable names.
   Currently, Toradocu matches the English subject or predicate (extracted from Javadoc) against identifier names, using Levenshtein distance.  Toradocu could also match the subject or predicate against the Javadoc for candidate identifiers.  This could enable more sophisticated NLP matching.
+* Currently, Toradocu ignores all the tags embedded in Javadoc comments. Those tags can sometimes contain useful information that can be exploited in the translation phase. For example, if a word in in a tag {@code} we can assume that it has to match a code element with the same name.
 
 ### Oracles
 * Currently Toradocu modifies test cases' bytecode. This is not optimal because developers cannot read test cases with the assertions added by Toradocu. What we would like to have is source code. Ways to get this: integration with a test case generator to directly output the test case with the assertions; source to source transformation.
