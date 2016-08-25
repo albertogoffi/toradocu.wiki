@@ -32,6 +32,7 @@ To create a new precision/recall test suite, create a new test class extending
 `org.toradocu.testlib.AbstractPrecisionRecallTestSuite`. You need to invoke the
 constructor of `AbstractPrecisionRecallTestSuite`. The constructor takes three
 parameters:
+
 1. The path to the *sources* of the system under analysis.
 2. The path to the *binaries* of the system under analysis.
 3. The path to the directory containing the *expected output files* for the
