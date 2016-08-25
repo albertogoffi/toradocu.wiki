@@ -1,24 +1,49 @@
 ## Precision/Recall test suite
 
-Whenever you modify Toradocu, check the effect of the change
-by measuring its impact on the precision/recall.
-Toradocu already includes an automatic way to compute its precision and recall,
-given a target class and the expected output (the expected output is a text
-file.) Two examples are the test suites:
-* `src/test/java/org/toradocu/PrecisionRecallGuava19.java`
+Toradocu includes test suites to compute its precision and recall on several
+classes from different Java systems. In particular there are three test suites
+that measure Toradocu precision/recall on a subset of the classes of three Java
+systems:
 * `src/test/java/org/toradocu/PrecisionRecallCommonsCollections4.java`
+* `src/test/java/org/toradocu/PrecisionRecallGuava19.java`
+* `src/test/java/org/toradocu/PrecisionRecallJGraphT.java`
 
-Expected output is specified in text files, where each line has the following format:  
-`<Javadoc signature> throws <Javadoc @throws exception comment> ==> [<expected boolean condition>]`  
-Examples can be found in:
-* `src/test/resources/Guava-19`
+To compute precision/recall, Toradocu results are compared with the expected
+output. The expected output is specified in a JSON file, one for each target
+class whose comments are analyzed with Toradocu. The name of an expected output
+file has a specific format: `<qualified_class_name>_expected.txt`. Note that the
+qualified class name is the same value you use for the option `--target-class`.
+
+To know how to structure an expected output file, you can look at the examples
+files contained in the directories:
 * `src/test/resources/CommonsCollections-4.1`
+* `src/test/resources/Guava-19`
+* `src/test/resources/JGraphT`
 
-To run a test suite use the command:
-`./gradlew test --tests org.toradocu.<test suite name>`  
+Precision/Recall test suites are run during the build. If you need to manually
+run a test suite, use the command:
+`./gradlew test --tests org.toradocu.<test suite name>`
 Example: `./gradlew test --tests org.toradocu.PrecisionRecallGuava19`
+To run *all* the precision/recall test suite, use the command 
+`./gradlew test --tests PrecisionRecallTestSuite`
+Precision and recall values will be printed on the standard output.
 
-Precision and recall will be printed on the standard output.
+To create a new precision/recall test suite, create a new test class extending 
+`org.toradocu.testlib.AbstractPrecisionRecallTestSuite`. You need to invoke the
+constructor of `AbstractPrecisionRecallTestSuite`. The constructor takes three
+parameters:
+1. The path to the *sources* of the system under analysis.
+2. The path to the *binaries* of the system under analysis.
+3. The path to the directory containing the *expected output files* for the
+   system under analysis.
+
+In the newly created class, create a method for each target class. In the method
+add the following line of code to execute Toradocu on the target class:
+`TestCaseStats stats = test(<qualified_class_name)`. A TestCaseStats object
+contains the results (e.g., precision, recall, ...) of the execution of Toradocu
+on a given class. You probably want to add assertions on the precision/recall
+values obtained. Look at the existing test suites to have several examples of
+assertions on the precision/recall values.
 
 ## Toradocu Dependencies
 * `lib/tools-jdk1.8.0_72.jar`: the custom doclet depends on this jar that is
@@ -29,7 +54,6 @@ Precision and recall will be printed on the standard output.
 ## Get the standard doclet source code
 1. Download the source code from
    [here](http://hg.openjdk.java.net/jdk8/jdk8/langtools/tags)
-   2. Standard doclet is in `/src/share/classes/com/sun/tools/doclets/`
-   3. Change package declarations with the command:
-      ``perl -pi -e 's/com.sun.tools.doclets/org.newpackge/g' `find . -name
-      “*.java”` ``
+2. Standard doclet is in `/src/share/classes/com/sun/tools/doclets/`
+3. Change package declarations with the command: ``perl -pi -e
+   's/com.sun.tools.doclets/org.newpackge/g' `find . -name “*.java”` ``
