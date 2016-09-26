@@ -46,12 +46,6 @@ on a given class. You probably want to add assertions on the precision/recall
 values obtained. Look at the existing test suites to have several examples of
 assertions on the precision/recall values.
 
-## Toradocu Dependencies
-* `lib/tools-jdk1.8.0_72.jar`: the custom doclet depends on this jar that is
-  part of the standard JDK distribution (original name: tools.jar).
-  Other dependencies are listed in `build.gradle` and are automatically
-  downloaded during the building process.
-
 ## Get the standard doclet source code
 1. Download the source code from
    [here](http://hg.openjdk.java.net/jdk8/jdk8/langtools/tags)
