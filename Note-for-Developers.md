@@ -20,13 +20,13 @@ files contained in the directories:
 * `src/test/resources/Guava-19`
 * `src/test/resources/JGraphT`
 
-Precision/Recall test suites are run during the build. If you need to manually
-run a test suite, use the command:
-`./gradlew test --tests org.toradocu.<test suite name>`
-Example: `./gradlew test --tests org.toradocu.PrecisionRecallGuava19`
-To run *all* the precision/recall test suite, use the command 
-`./gradlew test --tests PrecisionRecallTestSuite`
-Precision and recall values will be printed on the standard output.
+To run the precision/recall test suite and print 
+precision and recall values to standard output, use the command
+```./gradlew test --tests PrecisionRecallTestSuite```
+To run one precision/recall test:
+```./gradlew test --tests org.toradocu.<test suite name>```
+For example: ```./gradlew test --tests org.toradocu.PrecisionRecallGuava19```
+The precision/recall test suites are run during the build.
 
 To create a new precision/recall test suite, create a new test class extending 
 `org.toradocu.testlib.AbstractPrecisionRecallTestSuite`. You need to invoke the
@@ -43,7 +43,7 @@ add the following line of code to execute Toradocu on the target class:
 `TestCaseStats stats = test(<qualified_class_name)`. A TestCaseStats object
 contains the results (e.g., precision, recall, ...) of the execution of Toradocu
 on a given class. You probably want to add assertions on the precision/recall
-values obtained. Look at the existing test suites to have several examples of
+values obtained.  The existing test suites have examples of
 assertions on the precision/recall values.
 
 ## Get the standard doclet source code
