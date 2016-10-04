@@ -1,3 +1,9 @@
+## Building Toradocu
+To compile Toradocu run the command: `./gradlew shadowJar`
+This will create the file `build/libs/toradocu-1.0-all.jar`.
+Notice that building Toradocu requires Java JDK 1.8+.
+
+
 ## Faster build times
 It takes a long time to compile Toradocu with the command `./gradlew
 shadowJar` to produce file `build/libs/toradocu-1.0-all.jar`, largely
@@ -9,12 +15,6 @@ Then, you need to slightly change the way that you run Toradocu:
 
 ```java -cp toradocu-branch-devel-1.0-devel.jar:toradocu-branch-devel-1.0-devel-all.jar
 org.toradocu.Toradocu ARGS```
-
-
-## Building Toradocu
-To compile Toradocu run the command: `./gradlew shadowJar`
-This will create the file `build/libs/toradocu-1.0-all.jar`.
-Notice that building Toradocu requires Java JDK 1.8+.
 
 
 ## Precision/Recall test suite
