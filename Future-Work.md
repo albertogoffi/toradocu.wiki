@@ -7,7 +7,7 @@ This page reports the future directions to improve Toradocu.
 * Exploit information in Javadoc text blocks (above the @param, @return, and @throws clauses), for all purposes.
 
 ### New Applications
-* Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? 
+* Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? To evaluate this, integrate Toradocu with Randoop.
 
 ### Generalizability
 * Extend the experimental evaluation by applying Toradocu to more (and different) classes. What are the more problematic  
