@@ -1,1 +1,1 @@
-Welcome to the toradocu wiki!
+Welcome to the Toradocu wiki!
