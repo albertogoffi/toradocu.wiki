@@ -1,5 +1,9 @@
 This page reports the future directions to improve Toradocu.
 
+### Task list
+* A GitHub Projects record of who is doing what appears at
+  https://github.com/albertogoffi/toradocu/projects/1
+
 ### New Features
 * Exploit information in @return tags to extract postconditions.
   Question: how often are there predicates expressed in @return tags?
