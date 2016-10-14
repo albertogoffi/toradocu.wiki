@@ -1,12 +1,16 @@
 This page reports the future directions to improve Toradocu.
 
-### New Features
+### Tasks list
+A GitHub Projects record of who is doing what appears at
+https://github.com/albertogoffi/toradocu/projects/1
+
+### New features
 * Exploit information in @return tags to extract postconditions.
   Question: how often are there predicates expressed in @return tags?
 * Exploit information in @param to extract preconditions.
 * Exploit information in Javadoc text blocks (above the @param, @return, and @throws clauses), for all purposes.
 
-### New Applications
+### New applications
 * Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? To evaluate this, integrate Toradocu with Randoop.
 
 ### Generalizability
@@ -30,7 +34,7 @@ When improving Toradocu, eliminating incorrect output (increasing precision) may
 * Push the generalization even further: is it possible to use machine learning/AI techniques to translate predicates
   into Java code? Since we have code with documentation and tests with assertions, we could try "to learn" from it.
 * Better handling of partially translated conditions.
-  A Safe choice would be ignore the condition altogether. Another option is
+  A safe choice would be ignore the condition altogether. Another option is
   to keep the translated part if it is a sub-condition of a disjunction.
 
 ### Candidate code elements for matching
