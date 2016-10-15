@@ -5,7 +5,7 @@ This will create the file `build/libs/toradocu-1.0-all.jar`.
 Notice that building Toradocu requires Java JDK 1.8+.
 
 
-## Faster build times
+### Faster build times
 
 It takes a long time to compile Toradocu with the command `./gradlew
 shadowJar`, largely because of the time to create the massive final
@@ -25,15 +25,15 @@ libraries; see files at the top level of `src/test/java/org/toradocu/` for detai
 
 The expected output is specified in a JSON file
 `<qualified_class_name>_expected.json`, one for each target
-class whose comments are analyzed with Toradocu.  The
-qualified class name is the same value you use for the option `--target-class`.
+class analyzed with Toradocu. The qualified class name is the
+same value you use for the option `--target-class`.
 
-To know how to structure an expected output file, you can look at the expected
+To see the structure of an expected output file, you can look at the expected
 output files contained in the directory `src/test/resources/`.
 
 To run all the precision/recall tests and print precision and recall values to
 standard output, use the command:
-```./gradlew test --tests PrecisionRecallTestSuite```.
+```./gradlew test --tests org.toradocu.PrecisionRecallTestSuite```.
 
 To run one precision/recall test:
 ```./gradlew test --tests org.toradocu.<test suite name>```
@@ -41,3 +41,16 @@ For example, ```./gradlew test --tests org.toradocu.PrecisionRecallGuava19```.
 
 The precision/recall test suites are also run during `./gradlew build`. This is
 primarily to find regression errors during continuous integration.
+
+## Code style
+
+The source code of this project follows the
+[Google Java Style Guide](https://google.github.io/styleguide/javaguide.html). The
+style of the code is automatically checked by a Git pre-commit hook. Also, the
+hook prevents any commits of files containing trailing spaces. The hook is
+automatically installed as soon as any Gradle task is executed.
+
+If a commit fails due to improper formatting in a source file, you can format your code
+according to the style guide using the following command:
+
+	python run-google-java-format.py [file1 file2 ...]
