@@ -20,12 +20,8 @@ Then, you need to slightly change the way that you run Toradocu:
 ## Precision/Recall test suite
 
 Toradocu has a regression test suite that confirms that Toradocu
-achieves a given precision and recall on a subset of several Java libraries:
-* `src/test/java/org/toradocu/PrecisionRecallCommonsCollections4.java`
-* `src/test/java/org/toradocu/PrecisionRecallCommonsMath3.java`
-* `src/test/java/org/toradocu/PrecisionRecallGuava19.java`
-* `src/test/java/org/toradocu/PrecisionRecallJGraphT.java`
-* `src/test/java/org/toradocu/PrecisionRecallPOI.java`
+achieves a given precision and recall.  It runs on a subset of several Java
+libraries; see files at the top level of `src/test/java/org/toradocu/` for details.
 
 The expected output is specified in a JSON file
 `<qualified_class_name>_expected.json`, one for each target
