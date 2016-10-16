@@ -19,6 +19,20 @@ Then, you need to slightly change the way that you run Toradocu:
 
 ## Precision/Recall test suite
 
+### Running tests
+To run a single precision/recall test:
+```./gradlew test --tests org.toradocu.<test suite name>```
+For example, ```./gradlew test --tests org.toradocu.PrecisionRecallGuava19```.
+
+To run all the precision/recall tests and print precision and recall values to
+standard output, use the command:
+```./gradlew test --tests org.toradocu.PrecisionRecallTestSuite```. Note that this test suite is excluded in ```build.gradle```, so the exclusion rule must be removed before the above command can be executed.
+
+The precision/recall test suites are always run during `./gradlew build`. This is
+primarily to find regression errors during continuous integration.
+
+### Adding new tests
+
 Toradocu has a regression test suite that confirms that Toradocu
 achieves a given precision and recall.  It runs on a subset of several Java
 libraries; see files at the top level of `src/test/java/org/toradocu/` for details.
@@ -31,16 +45,6 @@ same value you use for the option `--target-class`.
 To see the structure of an expected output file, you can look at the expected
 output files contained in the directory `src/test/resources/`.
 
-To run a single precision/recall test:
-```./gradlew test --tests org.toradocu.<test suite name>```
-For example, ```./gradlew test --tests org.toradocu.PrecisionRecallGuava19```.
-
-To run all the precision/recall tests and print precision and recall values to
-standard output, use the command:
-```./gradlew test --tests org.toradocu.PrecisionRecallTestSuite```. Note that this test suite is excluded in ```build.gradle```, so the exclusion rule must be removed before the above command can be executed.
-
-The precision/recall test suites are always run during `./gradlew build`. This is
-primarily to find regression errors during continuous integration.
 
 ## Code style
 
