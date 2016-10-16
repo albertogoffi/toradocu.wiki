@@ -47,7 +47,7 @@ Before creating the test case, move test resources into the appropriate director
 
 Place the JAR or a directory containing binaries of the class to test in ```src/test/resources/bin/```.
 
-Place the source files of the class to test in ````src/test/resources/src/```.
+Place the source files of the class to test in ```src/test/resources/src/```.
 
 Place expected output files in an appropriately named directory within ```src/test/resources/```, e.g. ```src/test/resources/Guava-19/```. Each expected output file in this directory must be named according to this format: ```<qualified class name>_expected.json```.
 
