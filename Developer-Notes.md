@@ -45,19 +45,18 @@ To make this easier, when the ```--condition-translator-output``` option is used
 #### Setting up resources
 Before creating the test case, move test resources into the appropriate directories:
 
-Place the JAR or a directory containing binaries of the test class in ```src/test/resources/bin/```.
+Place the JAR or a directory containing binaries of the class to test in ```src/test/resources/bin/```.
 
-Place the source files of the test class in ````src/test/resources/src/```.
-path to directory containing the expected output files generated in the previous step. The convention is to 
+Place the source files of the class to test in ````src/test/resources/src/```.
 
 Place expected output files in an appropriately named directory within ```src/test/resources/```, e.g. ```src/test/resources/Guava-19/```. Each expected output file in this directory must be named according to this format: ```<qualified class name>_expected.json```.
 
 #### Creating the test case source file
-After moving resources into the correct locations, create a new test class in package ```org.toradocu``` that extends ```AbstractPrecisionRecallTestSuite```. 
+After moving resources into the correct locations, create a new class in package ```org.toradocu``` that extends ```AbstractPrecisionRecallTestSuite```. (Note: this source file should be created under ```src/test```, not ```src/main```).
 
 Within the constructor for this class, call the superclass's constructor, passing in the path to the sources, the path to the binaries, and the path to the expected output files. See the Javadoc for AbstractPrecisionRecallTestSuite for more details on the constructor parameters.
 
-Then, for each method that has an expected output file, create a test method, such as:
+Then, for each method that has an expected output file, create a JUnit test case, such as:
 ```
 @Test
 public void concurrentHashMultisetTest() throws Exception {
