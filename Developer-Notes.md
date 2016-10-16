@@ -42,6 +42,8 @@ will create the file ```actual.json``` containing the actual output from the con
 
 To make this easier, when the ```--condition-translator-output``` option is used, Toradocu will also print (to standard output) the line numbers of all lines that may have to be modified within the actual output file in order to form the expected output file.
 
+#### STEP 2
+
 
 ## Code style
 
