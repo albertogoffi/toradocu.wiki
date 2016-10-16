@@ -42,18 +42,6 @@ will create the file ```actual.json``` containing the actual output from the con
 
 To make this easier, when the ```--condition-translator-output``` option is used, Toradocu will also print (to standard output) the line numbers of all lines that may have to be modified within the actual output file in order to form the expected output file.
 
-Toradocu has a regression test suite that confirms that Toradocu
-achieves a given precision and recall.  It runs on a subset of several Java
-libraries; see files at the top level of `src/test/java/org/toradocu/` for details.
-
-The expected output is specified in a JSON file
-`<qualified_class_name>_expected.json`, one for each target
-class analyzed with Toradocu. The qualified class name is the
-same value you use for the option `--target-class`.
-
-To see the structure of an expected output file, you can look at the expected
-output files contained in the directory `src/test/resources/`.
-
 
 ## Code style
 
