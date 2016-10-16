@@ -11,13 +11,13 @@ https://github.com/albertogoffi/toradocu/projects/1
 * Exploit information in Javadoc text blocks (above the @param, @return, and @throws clauses), for all purposes.
 
 ### New applications
-* Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? To evaluate this, integrate Toradocu with Randoop.
+* Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? To evaluate this, integrate Toradocu with Randoop. (Assigned to AJ / Time Estimate: 3-4 Weeks).
 
 ### Generalizability
 * Extend the experimental evaluation by applying Toradocu to more (and different) classes. What are the more problematic  
-  components of Toradocu? Why translations fail? Because of the subject matching, the predicate matching, or other?
+  components of Toradocu? Why do translations fail? Because of the subject matching, the predicate matching, or other?
 * Consider doing a user study with people evaluating the output of
-  Toradocu.  If we do this, we would want to state clear research questions
+  Toradocu. If we do this, we would want to state clear research questions
   that can only be answered via a user study.
 
 ### Handling more predicates
@@ -38,8 +38,6 @@ When improving Toradocu, eliminating incorrect output (increasing precision) may
   to keep the translated part if it is a sub-condition of a disjunction.
 
 ### Candidate code elements for matching
-* Currently, Toradocu considers as candidates only instance methods that can be called with no arguments other than the receiver:  `receiver.nullaryMethod()`.
-  Toradocu could also consider static methods that can be called with one argument:  `staticMethod(receiver)`.
 * Toradodu should not permit impure methods to be called in oracles.
 
 ### Better subject and predicate matching
@@ -57,8 +55,6 @@ When improving Toradocu, eliminating incorrect output (increasing precision) may
 ### Oracles
 * Currently Toradocu modifies test cases' bytecode. This is not optimal because developers cannot read test cases with the assertions added by Toradocu. What we would like to have is source code. Ways to get this: integration with a test case generator to directly output the test case with the assertions; source to source transformation.
 * Source code output also leads to a better test case classification (pass/fail). For example, currently Toradocu does not make a test case fail if a documented exception is thrown when it should not. Test case should fail because of the exception but it is not guaranteed by Toradocu.
-* Integrate Toradocu with a test case generator such as Randoop and
-  experimentally determine how much better the combined system is.
 
 ### Implementation
 * Currently a `DocumentedMethod` can be created with inconsistent parameters (e.g., with two parameters with the same index). Also a `DocumentedMethod` can have an empty String as return type even if the `DocumentedMethod` does not represent a constructor. We should add checks (and assertions?) to ensure that a `DocumentedMethod` is built in a correct way.
