@@ -42,8 +42,10 @@ will create the file ```actual.json``` containing the actual output from the con
 
 To make this easier, when the ```--condition-translator-output``` option is used, Toradocu will also print (to standard output) the line numbers of all lines that may have to be modified within the actual output file in order to form the expected output file.
 
-#### STEP 2
-
+#### Creating the test case source file
+path to JAR or directory containing binaries. The convention is to place them in ```src/test/resources/bin/```.
+path to directory containing source files. The convention is to place them in ````src/test/resources/src/````.
+path to directory containing the expected output files generated in the previous step. The convention is to place them within an appropriately named directory within ```src/test/resources/```, e.g. ```src/test/resources/Guava-19/````. Each expected output files in this directory must be named according to this format: ```<qualified class name>_expected.json```.
 
 ## Code style
 
