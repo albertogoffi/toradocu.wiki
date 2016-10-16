@@ -34,7 +34,11 @@ primarily to find regression errors during continuous integration.
 ### Adding new tests
 
 #### Creating expected output files
-The precision/recall test suite works by comparing the actual and expected output from Toradocu's condition translator. The condition translator output is formatted as JSON and can be obtained using the ```--condition-translator-output``` option. For example, ```java -jar toradocu-1.0-all.jar --class-dir bin --source-dir src --target-class example.Foo --condition-translator-output actual.json``` will create the file ```actual.json``` containing the actual output from the condition translator. A copy of this file can be altered to form the expected output file.
+The precision/recall test suite works by comparing the actual and expected output from Toradocu's condition translator. The condition translator output is formatted as JSON and can be obtained using the ```--condition-translator-output``` option. For example,
+
+```java -jar toradocu-1.0-all.jar --class-dir bin --source-dir src --target-class example.Foo --condition-translator-output actual.json```
+
+will create the file ```actual.json``` containing the actual output from the condition translator. A copy of this file can be altered to form the expected output file.
 
 To make this easier, when the ```--condition-translator-output``` option is used, Toradocu will also print (to standard output) the line numbers of all lines that may have to be modified within the actual output file in order to form the expected output file.
 
