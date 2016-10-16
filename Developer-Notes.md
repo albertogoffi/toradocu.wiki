@@ -17,7 +17,7 @@ Then, you need to slightly change the way that you run Toradocu:
 ```java -cp toradocu-1.0.jar:toradocu-1.0-all.jar org.toradocu.Toradocu ARGS```
 
 
-## Precision/Recall test suite
+## Precision/recall test suite
 
 ### Running tests
 To run a single precision/recall test:
@@ -32,6 +32,11 @@ The precision/recall test suites are always run during `./gradlew build`. This i
 primarily to find regression errors during continuous integration.
 
 ### Adding new tests
+
+#### Creating expected output files
+The precision/recall test suite works by comparing the actual and expected output from Toradocu's condition translator. The condition translator output is formatted as JSON and can be obtained using the ```--condition-translator-output` option. For example, ```java -jar toradocu-1.0-all.jar --class-dir bin --source-dir src --target-class example.Foo --condition-translator-output actual.json``` will create the file ```actual.json``` containing the actual output from the condition translator. A copy of this file can be altered to form the expected output file.
+
+To make this easier, when the ```--condition-translator-output``` option is used, Toradocu will also print (to standard output) the line numbers of all lines that may have to be modified within the actual output file in order to form the expected output file.
 
 Toradocu has a regression test suite that confirms that Toradocu
 achieves a given precision and recall.  It runs on a subset of several Java
