@@ -37,7 +37,7 @@ For example, ```./gradlew test --tests org.toradocu.PrecisionRecallGuava19```.
 
 To run all the precision/recall tests and print precision and recall values to
 standard output, use the command:
-```./gradlew test --tests org.toradocu.PrecisionRecallTestSuite```. Note that this test suite is excluded in ```build.gradle```, so the exclusion rule must first be removed before the above command can be executed.
+```./gradlew test --tests org.toradocu.PrecisionRecallTestSuite```. Note that this test suite is excluded in ```build.gradle```, so the exclusion rule must be removed before the above command can be executed.
 
 The precision/recall test suites are always run during `./gradlew build`. This is
 primarily to find regression errors during continuous integration.
