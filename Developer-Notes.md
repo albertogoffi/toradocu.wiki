@@ -33,7 +33,7 @@ output files contained in the directory `src/test/resources/`.
 
 To run all the precision/recall tests and print precision and recall values to
 standard output, use the command:
-```./gradlew test --tests org.toradocu.PrecisionRecallTestSuite```.
+```./gradlew test --tests org.toradocu.PrecisionRecallTestSuite```. Note that this test suite is excluded in ```build.gradle```, so the exclusion rule must first be removed before the above command can be executed.
 
 To run one precision/recall test:
 ```./gradlew test --tests org.toradocu.<test suite name>```
