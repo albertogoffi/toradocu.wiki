@@ -44,7 +44,7 @@ To make this easier, when the ```--condition-translator-output``` option is used
 
 #### Creating the test case source file
 path to JAR or directory containing binaries. The convention is to place them in ```src/test/resources/bin/```.
-path to directory containing source files. The convention is to place them in ````src/test/resources/src/````.
+path to directory containing source files. The convention is to place them in ````src/test/resources/src/```.
 path to directory containing the expected output files generated in the previous step. The convention is to place them within an appropriately named directory within ```src/test/resources/```, e.g. ```src/test/resources/Guava-19/````. Each expected output files in this directory must be named according to this format: ```<qualified class name>_expected.json```.
 
 ## Code style
