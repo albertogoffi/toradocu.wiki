@@ -39,7 +39,7 @@ To run one precision/recall test:
 ```./gradlew test --tests org.toradocu.<test suite name>```
 For example, ```./gradlew test --tests org.toradocu.PrecisionRecallGuava19```.
 
-Note: any test suite you attempt to run using Gradle must not be excluded (i.e. it must be included) in the build.gradle file.
+Note: any test suite you attempt to run using Gradle must not be excluded (i.e. it must be included) in ```build.gradle```.
 
 The precision/recall test suites are also run during `./gradlew build`. This is
 primarily to find regression errors during continuous integration.
