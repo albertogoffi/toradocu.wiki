@@ -10,11 +10,17 @@ Notice that building Toradocu requires Java JDK 1.8+.
 It takes a long time to compile Toradocu with the command `./gradlew
 shadowJar`, largely because of the time to create the massive final
 .jar file. It is much faster to run `./gradlew jar` to create file
-`build/libs/toradocu-1.0.jar`.
+`build/libs/toradocu-1.0.jar`. Notice that in this case you have
+to specify all the Toradocu dependencies in the class path.
+
+<!--
+This does not reduce the time to build Toradocu, since it needs the fat jar
+anyway. Furthermore, this way to execute Toradocu does not work in case
+Toradocu's dependencies get updated and the user do not regenerate the fat jar.
+-->
 
 Then, you need to slightly change the way that you run Toradocu:
-
-```java -cp toradocu-1.0.jar:toradocu-1.0-all.jar org.toradocu.Toradocu ARGS```
+```java -cp toradocu-1.0.jar:<list of Toradocu's dependencies> org.toradocu.Toradocu ARGS```
 
 
 ## Precision/recall test suite
