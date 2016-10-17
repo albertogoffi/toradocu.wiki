@@ -5,8 +5,9 @@ A GitHub Projects record of who is doing what appears at
 https://github.com/albertogoffi/toradocu/projects/1
 
 ### New features
-* Exploit information in @return tags to extract postconditions.
+* Exploit information in @return tags to extract postconditions. (Assigned to Sergio?)
   Question: how often are there predicates expressed in @return tags?
+  We could investigate this manually before committing to this part of the project.
 * Exploit information in @param to extract preconditions.
 * Exploit information in Javadoc text blocks (above the @param, @return, and @throws clauses), for all purposes.
 
