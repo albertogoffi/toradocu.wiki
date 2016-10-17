@@ -63,7 +63,7 @@ After moving resources into the correct locations, create a new class in package
 Within the constructor for this class, call the superclass's constructor, passing in the path to the sources, the path to the binaries, and the path to the expected output files. See the Javadoc for AbstractPrecisionRecallTestSuite for more details on the constructor parameters.
 
 Then, for each method that has an expected output file, create a JUnit test case, such as:
-```
+```java
 @Test
 public void concurrentHashMultisetTest() throws Exception {
   TestCaseStats stats = test("com.google.common.collect.ConcurrentHashMultiset");
