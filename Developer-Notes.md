@@ -13,13 +13,12 @@ shadowJar`, largely because of the time to create the massive final
 `build/libs/toradocu-1.0.jar`. Notice that in this case you have
 to specify all the Toradocu dependencies in the class path.
 
-<!--
-This does not reduce the time to build Toradocu, since it needs the fat jar
-anyway. Furthermore, this way to execute Toradocu does not work in case
-Toradocu's dependencies get updated and the user do not regenerate the fat jar.
--->
+This does not reduce the time to build all of Toradocu, since that still requires
+the fat jar. Furthermore, this way to execute Toradocu does not work if
+Toradocu's dependencies get updated and the user does not the regenerate the
+fat jar.
 
-Then, you need to slightly change the way that you run Toradocu:
+Using this method, you need to slightly change the way that you run Toradocu:
 ```java -cp toradocu-1.0.jar:<list of Toradocu's dependencies> org.toradocu.Toradocu ARGS```
 
 
