@@ -14,7 +14,7 @@ Toradocu source code, it is much faster to run `./gradlew jar` to
 create file `build/libs/toradocu-1.0.jar`.
 
 Using this method, you need to slightly change the way that you run Toradocu:
-```java -cp toradocu-1.0.jar:<list of Toradocu's dependencies> org.toradocu.Toradocu ARGS```
+```java -cp toradocu-1.0.jar:toradocu-1.0-all.jar org.toradocu.Toradocu ARGS```
 
 You should use this technique if:
  * you have already made the shadowJar in the past,
