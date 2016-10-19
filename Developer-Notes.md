@@ -45,7 +45,7 @@ primarily to find regression errors during continuous integration.
 Adding new test cases requires both the source code and a .jar file containing compiled .class files for the system to test.
 
 A way to install these is to update the
-`{download,extract}{Sources,Binaries}` gradle tasks which will be run before tests.
+`{download,extract}{Sources,Binaries}` Gradle tasks which will be run before tests.
 (Alternately, you can manually 
 place the .jar file or a directory containing binaries of the class to test in ```src/test/resources/bin/```, and 
 place the source files of the class to test in ```src/test/resources/src/```.)
