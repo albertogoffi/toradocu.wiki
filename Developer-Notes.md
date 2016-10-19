@@ -9,7 +9,7 @@ Notice that building Toradocu requires Java JDK 1.8+.
 
 It takes a long time to compile Toradocu with the command `./gradlew
 shadowJar`, largely because of the time to create the massive final
-.jar file.  Once you have made the shadowJar file, if you edit the
+.jar file. Once you have made the shadowJar file, if you edit the
 Toradocu source code, it is much faster to run `./gradlew jar` to
 create file `build/libs/toradocu-1.0.jar`.
 
@@ -41,11 +41,10 @@ primarily to find regression errors during continuous integration.
 
 #### Setting up resources
 
-The test case requires both source code and a .jar file containing a compiled .class files.
+Adding new test cases requires both the source code and a .jar file containing compiled .class files for the system to test.
 
 A way to install these is to update the
-`{download,extract}{Sources,Binaries}` gradle tasks, then run
-`./gradlew extractSources extractBinaries`.
+`{download,extract}{Sources,Binaries}` gradle tasks which will be run before tests.
 (Alternately, you can manually 
 place the .jar file or a directory containing binaries of the class to test in ```src/test/resources/bin/```, and 
 place the source files of the class to test in ```src/test/resources/src/```.)
@@ -53,15 +52,14 @@ place the source files of the class to test in ```src/test/resources/src/```.)
 
 #### Creating expected output files
 
-Note: WIP below.
+The precision/recall test suite works by comparing the actual and expected
+output from Toradocu's condition translator.
 
-Create an empty directory
-```src/test/resources/expected-output/THEPACKAGE/```, such as
+First, create an empty directory
+```src/test/resources/expected-output/SYSTEM-NAME/```, such as
 ```src/test/resources/expected-output/plume-lib-1.1.0/```.
 
-The precision/recall test suite works by comparing the actual and expected
-output from Toradocu's condition translator.  The condition translator
-output is formatted as JSON.  First, create an `expected` file in the directory you created above, `src/test/resources/expected-output/THEPACKAGE/`:
+The condition translator output is formatted as JSON. You will need to create expected output files in the directory you created above. These files can be created using a command like the following:
 
 ```java -jar build/libs/toradocu-1.0-all.jar --class-dir src/test/resources/bin/plume.jar --source-dir src/test/resources/src/plume-lib-1.1.0/java/src --target-class plume.ArraysMDE --condition-translator-output src/test/resources/plume-lib-1.1.0/plume.ArraysMDE_expected.json```
 
