@@ -53,6 +53,8 @@ place the source files of the class to test in ```src/test/resources/src/```.)
 
 #### Creating expected output files
 
+Note: WIP below.
+
 Create an empty directory
 ```src/test/resources/expected-output/THEPACKAGE/```, such as
 ```src/test/resources/expected-output/plume-lib-1.1.0/```.
