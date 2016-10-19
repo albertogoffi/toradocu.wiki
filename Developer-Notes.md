@@ -57,15 +57,15 @@ The precision/recall test suite works by comparing the actual and expected
 output from Toradocu's condition translator.
 
 First, create an empty directory
-```src/test/resources/expected-output/SYSTEM-NAME/```, such as
-.
+```src/test/resources/expected-output/SYSTEM-NAME/```, such as ```EXAMPLE```.
 
 The condition translator output is formatted as JSON. You will need to create expected output files in the directory you created above. These files can be created using a command like the following:
 
 ```java -jar build/libs/toradocu-1.0-all.jar --class-dir src/test/resources/bin/plume.jar --source-dir src/test/resources/src/plume-lib-1.1.0/java/src --target-class plume.ArraysMDE --condition-translator-output src/test/resources/plume-lib-1.1.0/plume.ArraysMDE_expected.json```
 
 Then, edit this file to indicate expected output.
-To make this editing task easier, when the `--condition-translator-output`
+To make this editing task easier, when the
+`--condition-translator-output`
 option is used, Toradocu also prints (to standard output) the line
 numbers of all lines that may have to be modified within the actual output
 file in order to form the expected output file.
