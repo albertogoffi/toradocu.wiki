@@ -50,15 +50,16 @@ A way to install these is to update the
 place the .jar file or a directory containing binaries of the class to test in ```src/test/resources/bin/```, and 
 place the source files of the class to test in ```src/test/resources/src/```.)
 
-Create an empty directory 
-```src/test/resources/THEPACKAGE/```, such as
-```src/test/resources/plume-lib-1.0.1/```, such a
 
 #### Creating expected output files
 
+Create an empty directory
+```src/test/resources/expected-output/THEPACKAGE/```, such as
+```src/test/resources/expected-output/plume-lib-1.1.0/```.
+
 The precision/recall test suite works by comparing the actual and expected
 output from Toradocu's condition translator.  The condition translator
-output is formatted as JSON.  First, create an `expected` file in the directory you created above, `src/test/resources/THEPACKAGE/`:
+output is formatted as JSON.  First, create an `expected` file in the directory you created above, `src/test/resources/expected-output/THEPACKAGE/`:
 
 ```java -jar build/libs/toradocu-1.0-all.jar --class-dir src/test/resources/bin/plume.jar --source-dir src/test/resources/src/plume-lib-1.1.0/java/src --target-class plume.ArraysMDE --condition-translator-output src/test/resources/plume-lib-1.1.0/plume.ArraysMDE_expected.json```
 
