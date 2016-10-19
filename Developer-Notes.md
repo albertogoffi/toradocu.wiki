@@ -27,7 +27,7 @@ Whenever you change Toradocu's external dependencies, you need to remake the sha
 
 ### Running tests
 To run a single precision/recall test:
-```./gradlew test --tests org.toradocu.<test suite name>```
+```./gradlew test --tests org.toradocu.<test suite name>```.
 For example, ```./gradlew test --tests org.toradocu.PrecisionRecallGuava19```.
 
 To run all the precision/recall tests and print precision and recall values to
