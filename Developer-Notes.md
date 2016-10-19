@@ -39,30 +39,43 @@ primarily to find regression errors during continuous integration.
 
 ### Adding new tests
 
-#### Creating expected output files
-The precision/recall test suite works by comparing the actual and expected output from Toradocu's condition translator. The condition translator output is formatted as JSON and can be obtained using the ```--condition-translator-output``` option. For example,
-
-```java -jar toradocu-1.0-all.jar --class-dir bin --source-dir src --target-class example.Foo --condition-translator-output actual.json```
-
-will create the file ```actual.json``` containing the actual output from the condition translator. This file can be altered to form the expected output file.
-
-To make this easier, when the ```--condition-translator-output``` option is used, Toradocu will also print (to standard output) the line numbers of all lines that may have to be modified within the actual output file in order to form the expected output file.
-
 #### Setting up resources
-Before creating the test case, move test resources into the appropriate directories:
 
-Place the JAR or a directory containing binaries of the class to test in ```src/test/resources/bin/```.
+The test case requires both source code and a .jar file containing a compiled .class files.
 
-Place the source files of the class to test in ```src/test/resources/src/```.
+A way to install these is to update the
+`{download,extract}{Sources,Binaries}` gradle tasks, then run
+`./gradlew extractSources extractBinaries`.
+(Alternately, you can manually 
+place the .jar file or a directory containing binaries of the class to test in ```src/test/resources/bin/```, and 
+place the source files of the class to test in ```src/test/resources/src/```.)
 
-Place expected output files in an appropriately named directory within ```src/test/resources/```, e.g. ```src/test/resources/Guava-19/```. Each expected output file in this directory must be named according to this format: ```<qualified class name>_expected.json```.
+Create an empty directory 
+```src/test/resources/THEPACKAGE/```, such as
+```src/test/resources/plume-lib-1.0.1/```, such a
+
+#### Creating expected output files
+
+The precision/recall test suite works by comparing the actual and expected
+output from Toradocu's condition translator.  The condition translator
+output is formatted as JSON.  First, create an `expected` file in the directory you created above, `src/test/resources/THEPACKAGE/`:
+
+```java -jar build/libs/toradocu-1.0-all.jar --class-dir src/test/resources/bin/plume.jar --source-dir src/test/resources/src/plume-lib-1.1.0/java/src --target-class plume.ArraysMDE --condition-translator-output src/test/resources/plume-lib-1.1.0/plume.ArraysMDE_expected.json```
+
+Then, edit this file to indicate expected output.
+To make this editing task easier, when the `--condition-translator-output`
+option is used, Toradocu also prints (to standard output) the line
+numbers of all lines that may have to be modified within the actual output
+file in order to form the expected output file.
 
 #### Creating the test case source file
-After moving resources into the correct locations, create a new class in package ```org.toradocu``` that extends ```AbstractPrecisionRecallTestSuite```. (Note: this source file should be created under ```src/test```, not ```src/main```).
+
+Create a new class in directory `toradocu/src/test/java/org/toradocu`
+that extends ```AbstractPrecisionRecallTestSuite```.
 
 Within the constructor for this class, call the superclass's constructor, passing in the path to the sources, the path to the binaries, and the path to the expected output files. See the Javadoc for AbstractPrecisionRecallTestSuite for more details on the constructor parameters.
 
-Then, for each method that has an expected output file, create a JUnit test case, such as:
+Then, for each class that has an expected output file, create a JUnit test case, such as:
 ```java
 @Test
 public void concurrentHashMultisetTest() throws Exception {
