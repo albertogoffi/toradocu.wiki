@@ -5,11 +5,16 @@ A GitHub Projects record of who is doing what appears at
 https://github.com/albertogoffi/toradocu/projects/1
 
 ### New features
-* Exploit information in @return tags to extract postconditions. (Assigned to Sergio?)
-  Question: how often are there predicates expressed in @return tags?
-  We could investigate this manually before committing to this part of the project.
-* Exploit information in @param to extract preconditions.
-* Exploit information in Javadoc text blocks (above the @param, @return, and @throws clauses), for all purposes.
+* Exploit information in @return tags to extract postconditions.Question: how
+  often are there predicates expressed in @return tags?  We could investigate
+  this manually before committing to this part of the project. (Assigned to
+  Sergio?)
+* Exploit information in @param to extract preconditions.  Also in this case the
+  question "how often are there predicates expressed in @return tags?" is valid
+  as well as the observation that we could investigate this manually before
+  committing to this part of the project. (Assigned to Sergio?)
+* Exploit information in Javadoc text blocks (above the @param, @return, and
+  @throws clauses), for all purposes.
 
 ### New applications
 * Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? To evaluate this, integrate Toradocu with Randoop. (Assigned to AJ / Time Estimate: 3-4 Weeks).
@@ -34,11 +39,14 @@ When improving Toradocu, eliminating incorrect output (increasing precision) may
   Also, consider the use of stemming and lemmatization.
   Also, consider to use different weights for different Java code elements.
   For example, this could help in case a subject matches different Java code elements.
-* Push the generalization even further: is it possible to use machine learning/AI techniques to translate predicates
-  into Java code? Since we have code with documentation and tests with assertions, we could try "to learn" from it.
-* Better handling of partially translated conditions.
-  A safe choice would be ignore the condition altogether. Another option is
-  to keep the translated part if it is a sub-condition of a disjunction.
+* Push the generalization even further: is it possible to use machine
+  learning/AI techniques to translate predicates into Java code? Since we have
+  code with documentation and tests with assertions, we could try "to learn"
+  from it.
+* Better handling of partially translated conditions.  A safe choice would be
+  ignore the condition altogether. Another option is to keep the translated part
+  if it is a sub-condition of a disjunction. Currently, Toradocu test suite
+  considers partially translated conditions as completely wrong.
 
 ### Candidate code elements for matching
 * Toradodu should not permit impure methods to be called in oracles.
@@ -63,6 +71,16 @@ When improving Toradocu, eliminating incorrect output (increasing precision) may
 * Currently a `DocumentedMethod` can be created with inconsistent parameters (e.g., with two parameters with the same index). Also a `DocumentedMethod` can have an empty String as return type even if the `DocumentedMethod` does not represent a constructor. We should add checks (and assertions?) to ensure that a `DocumentedMethod` is built in a correct way.
 
 ### Summary
+#### Done
+Task | Comment
+---- |--------
+Refactoring | We wrote around 3400 lines of code and 1600 of comments
+Extend experiments | Toradocu precision/recall evaluation has been extended
+Generalize pattern matching | Better support for inequalities and constants
+Improve the extraction of the Java code elements to match | E.g., static methods
+Improve distance metric | Toradocu now uses a distance measure that includes word deletions
+
+#### TODO/In progress
 Task | Status | ETD | Assigned To
 ---- |:------:| --- |:-----------:
 Release version 1.0 | TODO | 1 week | Alberto
