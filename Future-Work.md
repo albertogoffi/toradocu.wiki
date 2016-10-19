@@ -15,8 +15,10 @@ https://github.com/albertogoffi/toradocu/projects/1
 * Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? To evaluate this, integrate Toradocu with Randoop. (Assigned to AJ / Time Estimate: 3-4 Weeks).
 
 ### Generalizability
-* Extend the experimental evaluation by applying Toradocu to more (and different) classes. What are the more problematic  
-  components of Toradocu? Why do translations fail? Because of the subject matching, the predicate matching, or other?
+* Extend the experimental evaluation by applying Toradocu to more (and
+  different) classes. What are the more problematic components of Toradocu? Why
+  do translations fail? Because of the subject matching, the predicate matching,
+  or other?
 * Consider doing a user study with people evaluating the output of
   Toradocu. If we do this, we would want to state clear research questions
   that can only be answered via a user study.
@@ -59,3 +61,13 @@ When improving Toradocu, eliminating incorrect output (increasing precision) may
 
 ### Implementation
 * Currently a `DocumentedMethod` can be created with inconsistent parameters (e.g., with two parameters with the same index). Also a `DocumentedMethod` can have an empty String as return type even if the `DocumentedMethod` does not represent a constructor. We should add checks (and assertions?) to ensure that a `DocumentedMethod` is built in a correct way.
+
+### Summary
+Task | Status | ETD | Assigned To
+---- |:------:| --- |:-----------:
+Release version 1.0 | TODO | 1 week | Alberto
+Integration in Radoop | TODO | 4 weeks | AJ
+Support for preconditions | TODO | 3 weeks | Sergio?
+Support for postconditions | TODO | 3 weeks | Sergio?
+Support for conditions on containers' elements | In progress | 2/3 weeks | Alberto
+Use of taglets ({@code}) to improve matching | TODO | 1 week | ?
