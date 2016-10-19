@@ -20,7 +20,7 @@ You should use this technique if:
  * you have already made the shadowJar in the past,
  * you have changed Toradocu's source code, and
  * you have not changed Toradocu's external dependencies.
-Whevenver you change Toradocu's external dependencies, you need to remake the shadowJar.
+Whenever you change Toradocu's external dependencies, you need to remake the shadowJar.
 
 
 ## Precision/recall test suite
@@ -66,9 +66,7 @@ Then, for each method that has an expected output file, create a JUnit test case
 ```java
 @Test
 public void concurrentHashMultisetTest() throws Exception {
-  TestCaseStats stats = test("com.google.common.collect.ConcurrentHashMultiset");
-  assertThat(PRECISION_MESSAGE, stats.getPrecision(), closeTo(0.818, PRECISION));
-  assertThat(RECALL_MESSAGE, stats.getRecall(), closeTo(0.692, PRECISION));
+  test("com.google.common.collect.ConcurrentHashMultiset", 0.818, 0.692);
 }
 ```
 
@@ -85,3 +83,7 @@ If a commit fails due to improper formatting in a source file, you can format yo
 according to the style guide using the following command:
 
 	python run-google-java-format.py [file1 file2 ...]
+
+<!--
+LocalWords:  ARGS shadowJar Toradocu's org toradocu gradle JSON java dir src Foo json AbstractPrecisionRecallTestSuite concurrentHashMultisetTest TestCaseStats assertThat getPrecision closeTo getRecall pre google py file1 file2
+-->
