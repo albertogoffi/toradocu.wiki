@@ -58,7 +58,7 @@ output from Toradocu's condition translator.
 
 First, create an empty directory
 ```src/test/resources/expected-output/SYSTEM-NAME/```, such as
-```src/test/resources/expected-output/plume-lib-1.1.0/```.
+.
 
 The condition translator output is formatted as JSON. You will need to create expected output files in the directory you created above. These files can be created using a command like the following:
 
