@@ -14,7 +14,7 @@ Toradocu source code, it is much faster to run `./gradlew jar` to
 create file `build/libs/toradocu-1.0.jar`.
 
 Using this method, you need to slightly change the way that you run Toradocu:
-```java -cp toradocu-1.0.jar:toradocu-1.0-all.jar org.toradocu.Toradocu ARGS```
+`java -cp toradocu-1.0.jar:toradocu-1.0-all.jar org.toradocu.Toradocu ARGS`
 
 You should use this technique if:
  * you have already made the shadowJar in the past,
@@ -27,16 +27,19 @@ Whenever you change Toradocu's external dependencies, you need to remake the sha
 
 ### Running tests
 To run a single precision/recall test:
-```./gradlew test --tests org.toradocu.<test suite name>```.
-For example, ```./gradlew test --tests org.toradocu.PrecisionRecallGuava19```.
+`./gradlew test --tests org.toradocu.<test suite name>`.
+For example, `./gradlew test --tests org.toradocu.PrecisionRecallGuava19`.
 
 To run all the precision/recall tests, use the command:
-```./gradlew test --tests org.toradocu.PrecisionRecallTestSuite```. Note that this test suite is excluded in ```build.gradle```, so the exclusion rule must be removed before the above command can be executed.
+`./gradlew test --tests org.toradocu.PrecisionRecall*`.
 
-To print precision and recall values to standard output during a precision/recall test, ?????????????????.
+Precision and recall values are printed to standard output during a
+precision/recall test. A complete test report with the standard output and
+standard error produced by each executed test case can be found in
+`build/reports/tests/test/index.html`.
 
-The precision/recall test suites are always run during `./gradlew build`. This is
-primarily to find regression errors during continuous integration.
+The precision/recall test suites are always run during `./gradlew build`. This
+is primarily to find regression errors during continuous integration.
 
 ### Adding new tests
 
@@ -46,8 +49,8 @@ Adding new test cases requires both the source code and a .jar file containing c
 
 A way to install these is to update the
 `{download,extract}{Sources,Binaries}` Gradle tasks which will be run before tests.
-(Alternately, you can manually 
-place the .jar file or a directory containing binaries of the class to test in ```src/test/resources/bin/```, and 
+(Alternately, you can manually
+place the .jar file or a directory containing binaries of the class to test in ```src/test/resources/bin/```, and
 place the source files of the class to test in ```src/test/resources/src/```.)
 
 
@@ -61,7 +64,13 @@ First, create an empty directory
 
 The condition translator output is formatted as JSON. You will need to create expected output files in the directory you created above. These files can be created using a command like the following:
 
-```java -jar build/libs/toradocu-1.0-all.jar --class-dir src/test/resources/bin/plume.jar --source-dir src/test/resources/src/plume-lib-1.1.0/java/src --target-class plume.ArraysMDE --condition-translator-output src/test/resources/expected-output/plume-lib-1.1.0/plume.ArraysMDE_expected.json```
+```
+java -jar build/libs/toradocu-1.0-all.jar \
+	--class-dir src/test/resources/bin/plume.jar \
+	--source-dir src/test/resources/src/plume-lib-1.1.0/java/src \
+	--target-class plume.ArraysMDE \
+	--condition-translator-output src/test/resources/expected-output/plume-lib-1.1.0/plume.ArraysMDE_expected.json
+```
 
 Then, edit this file to indicate expected output.
 To make this editing task easier, when the
