@@ -44,6 +44,15 @@ The precision/recall test suites are always run during `./gradlew build`. This
 is primarily to find regression errors during continuous integration.
 
 
+#### If the tests fail
+
+If the tests fail, and you don't know exactly why, then you might want to know how your changes to Toradocu are affecting the output.  You can do so by generating output from the original version of Toradocu, save it, and compare that to the current output.
+
+To see the goal and actual output for each test where Toradocu does not produce the goal output:
+
+```./gradlew test --tests 'org.toradocu.PrecisionRecall*' | grep "condition\. Comment"```
+
+
 ### Adding new tests
 
 
@@ -98,15 +107,6 @@ public void concurrentHashMultisetTest() throws Exception {
   test("com.google.common.collect.ConcurrentHashMultiset", 0.818, 0.692);
 }
 ```
-
-
-#### If the tests fail
-
-If the tests fail, and you don't know exactly why, then you might want to know how your changes to Toradocu are affecting the output.  You can do so by generating output from the original version of Toradocu, save it, and compare that to the current output.
-
-To see the goal and actual output for each test where Toradocu does not produce the goal output:
-
-```./gradlew test --tests 'org.toradocu.PrecisionRecall*' | grep "condition\. Comment"```
 
 
 ## Code style
