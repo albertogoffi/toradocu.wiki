@@ -95,6 +95,11 @@ public void concurrentHashMultisetTest() throws Exception {
 ```
 
 
+#### If the tests fail
+
+If the tests fail, and you don't know exactly why, then you might want to know how your changes to Toradocu are affecting the output.  You can do so by generating output from the original version of Toradocu, save it, and compare that to the current output.
+
+
 ## Code style
 
 The source code of this project follows the
