@@ -25,7 +25,9 @@ Whenever you change Toradocu's external dependencies, you need to remake the sha
 
 ## Precision/recall test suite
 
+
 ### Running tests
+
 To run a single precision/recall test:
 `./gradlew test --tests org.toradocu.<test suite name>`.
 For example: `./gradlew test --tests org.toradocu.PrecisionRecallGuava19`
@@ -41,7 +43,9 @@ standard error produced by each executed test case can be found in
 The precision/recall test suites are always run during `./gradlew build`. This
 is primarily to find regression errors during continuous integration.
 
+
 ### Adding new tests
+
 
 #### Setting up resources
 
@@ -79,6 +83,7 @@ option is used, Toradocu also prints (to standard output) the line
 numbers of all lines that may have to be modified within the actual output
 file in order to form the expected output file.
 
+
 #### Creating the test case source file
 
 Create a new class in directory `toradocu/src/test/java/org/toradocu`
@@ -98,6 +103,10 @@ public void concurrentHashMultisetTest() throws Exception {
 #### If the tests fail
 
 If the tests fail, and you don't know exactly why, then you might want to know how your changes to Toradocu are affecting the output.  You can do so by generating output from the original version of Toradocu, save it, and compare that to the current output.
+
+To see the goal and actual output for each test where Toradocu does not produce the goal output:
+
+```./gradlew test --tests 'org.toradocu.PrecisionRecall*' | grep "condition\. Comment"```
 
 
 ## Code style
