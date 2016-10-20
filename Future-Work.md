@@ -5,7 +5,7 @@ A GitHub Projects record of who is doing what appears at
 https://github.com/albertogoffi/toradocu/projects/1
 
 ### New features
-* Exploit information in @return tags to extract postconditions.Question: how
+* Exploit information in @return tags to extract postconditions. Question: how
   often are there predicates expressed in @return tags?  We could investigate
   this manually before committing to this part of the project. (Assigned to
   Sergio?)
