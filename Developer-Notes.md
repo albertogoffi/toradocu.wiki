@@ -111,7 +111,7 @@ public void testConcurrentHashMultiset() throws Exception {
 ### Summary of precision/recall tests
 To view a summary of the most recently run precision/recall tests:
 
-. This will output a summary to standard output.
+```test```. This will output a summary to standard output.
 
 
 
