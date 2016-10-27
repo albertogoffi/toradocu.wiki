@@ -111,7 +111,7 @@ public void testConcurrentHashMultiset() throws Exception {
 ### Summary of precision/recall tests
 To view a summary of the most recently run precision/recall tests:
 
-```QQQ./summarize_precision_recall_tests.pyQQQ```. This will output a summary to standard output.
+```./summarize_precision_recall_tests.py```. This will output a summary to standard output.
 
 
 
