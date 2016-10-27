@@ -108,6 +108,12 @@ public void testConcurrentHashMultiset() throws Exception {
 }
 ```
 
+### Summary of precision/recall tests
+To view a summary of the most recently run precision/recall tests:
+
+```./summarize_precision_recall_tests.py```.
+
+
 
 ## Code style
 
