@@ -109,9 +109,7 @@ public void testConcurrentHashMultiset() throws Exception {
 ```
 
 ### Summary of precision/recall tests
-To view a summary of the most recently run precision/recall tests:
-
-```./summarize_precision_recall_tests.py```. This will output a summary to standard output.
+To view a summary of the most recently run precision/recall tests, run ```./summarize_precision_recall_tests.py```. This will output a summary to standard output which can then be used to update the ```precision_recall_tests.xlsx``` spreadsheet. This spreadsheet stores a history of Toradocu's performance on the precision recall tests.
 
 
 
