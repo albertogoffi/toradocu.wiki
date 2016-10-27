@@ -67,30 +67,30 @@ place the .jar file or a directory containing binaries of the class to test in `
 place the source files of the class to test in ```src/test/resources/src/```.)
 
 
-#### Creating expected output files
+#### Creating goal output files
 
-The precision/recall test suite works by comparing the actual and expected
+The precision/recall test suite works by comparing the actual and goal
 output from Toradocu's condition translator.
 
 First, create an empty directory
-```src/test/resources/expected-output/SYSTEM-NAME/```, such as ```src/test/resources/expected-output/plume-lib-1.1.0/```.
+```src/test/resources/goal-output/SYSTEM-NAME/```, such as ```src/test/resources/goal-output/plume-lib-1.1.0/```.
 
-The condition translator output is formatted as JSON. You will need to create expected output files in the directory you created above. These files can be created using a command like the following:
+The condition translator output is formatted as JSON. You will need to create goal output files in the directory you created above. These files can be created using a command like the following:
 
 ```
 java -jar build/libs/toradocu-1.0-all.jar \
 	--class-dir src/test/resources/bin/plume.jar \
 	--source-dir src/test/resources/src/plume-lib-1.1.0/java/src \
 	--target-class plume.ArraysMDE \
-	--condition-translator-output src/test/resources/expected-output/plume-lib-1.1.0/plume.ArraysMDE_expected.json
+	--condition-translator-output src/test/resources/goal-output/plume-lib-1.1.0/plume.ArraysMDE_goal.json
 ```
 
-Then, edit this file to indicate expected output.
+Then, edit this file to indicate goal output.
 To make this editing task easier, when the
 `--condition-translator-output`
 option is used, Toradocu also prints (to standard output) the line
 numbers of all lines that may have to be modified within the actual output
-file in order to form the expected output file.
+file in order to form the goal output file.
 
 
 #### Creating the test case source file
@@ -98,12 +98,12 @@ file in order to form the expected output file.
 Create a new class in directory `toradocu/src/test/java/org/toradocu`
 that extends ```AbstractPrecisionRecallTestSuite```.
 
-Within the constructor for this class, call the superclass's constructor, passing in the path to the sources, the path to the binaries, and the path to the expected output files. See the Javadoc for AbstractPrecisionRecallTestSuite for more details on the constructor parameters.
+Within the constructor for this class, call the superclass's constructor, passing in the path to the sources, the path to the binaries, and the path to the goal output files. See the Javadoc for AbstractPrecisionRecallTestSuite for more details on the constructor parameters.
 
-Then, for each class that has an expected output file, create a JUnit test case, such as:
+Then, for each class that has an goal output file, create a JUnit test case, such as:
 ```java
 @Test
-public void concurrentHashMultisetTest() throws Exception {
+public void testConcurrentHashMultiset() throws Exception {
   test("com.google.common.collect.ConcurrentHashMultiset", 0.818, 0.692);
 }
 ```
