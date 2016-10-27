@@ -6,13 +6,20 @@ https://github.com/albertogoffi/toradocu/projects/1
 
 ### New features
 * Exploit information in @return tags to extract postconditions. Question: how
-  often are there predicates expressed in @return tags?  We could investigate
-  this manually before committing to this part of the project. (Assigned to
-  Sergio?)
-* Exploit information in @param to extract preconditions.  Also in this case the
-  question "how often are there predicates expressed in @return tags?" is valid
-  as well as the observation that we could investigate this manually before
-  committing to this part of the project. (Assigned to Sergio?)
+  often are there predicates expressed in @return tags?
+  As a first step before committing to this part of the project,
+  examine every @return tag in our entire test suite, count them, and
+  classify them.  A coarse classification would be:
+   * Toradocu could create an assertion, perhaps requiring minor
+     enhancements to Toradocu.
+   * A human could create an assertion.
+   * It seems difficult for a human to create an assertion.
+  A finer classification might be useful too, such as grouping together
+  @return tags that would require similar enhancements to Toradocu.
+  (Classification assigned to Sergio.)
+* Exploit information in @param to extract preconditions.
+  As a first step, do the same counting and classification as for @return tags.
+  (Classification assigned to Sergio.)
 * Exploit information in Javadoc text blocks (above the @param, @return, and
   @throws clauses), for all purposes.
 
@@ -67,6 +74,7 @@ When improving Toradocu, eliminating incorrect output (increasing precision) may
   that it has to match a code element with the same name. For a real example,
   take a look at the test case in Toradocu test suite:
   `org.toradocu.PrecisionRecallCommonsMath3.functionUtilsTest()`.
+  (Assigned to Alberto.)
 
 ### Oracles
 * Currently Toradocu modifies test cases' bytecode. This is not optimal because developers cannot read test cases with the assertions added by Toradocu. What we would like to have is source code. Ways to get this: integration with a test case generator to directly output the test case with the assertions; source to source transformation.
