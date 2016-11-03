@@ -27,5 +27,9 @@ Options marked with an asterisk (`*`) are mandatory.
 | `--condition-translator-output` | File path where to save the condition translator output in JSON format. If not provided the result of the condition translation phase is printed on the standard output. |
 | `--expected-output` | Condition translator goal output file (in JSON format) used to compute Toradocu precision and recall. |
 
-
 ## Oracle Generator Options
+| Option | Description |
+| :--- | --- |
+| `--oracle-generation` | [`true/false`] Enable/disable the generation of the aspectJ aspects. Default value: true. |
+| `--test-class` | Fully-qualified name of the class (your test suite) that will be instrumented with aspects. If the oracle generator is enabled, you have to provide a valid value for this option. |
+| `--aspects-output-dir` | Directory path where to save the generated aspects. Default value: aspects. |
