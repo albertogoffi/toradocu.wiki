@@ -92,6 +92,10 @@ option is used, Toradocu also prints (to standard output) the line
 numbers of all lines that may have to be modified within the actual output
 file in order to form the goal output file.
 
+Empty conditions in goal output do not affect precision and recall. In other
+words, when a goal condition is empty, the actual output of Toradocu is not
+checked. This is useful when the goal condition is too hard, or impossible, to
+derive.
 
 #### Creating the test case source file
 
