@@ -20,6 +20,9 @@ https://github.com/albertogoffi/toradocu/projects/1
 * Exploit information in @param to extract preconditions.
   As a first step, do the same counting and classification as for @return tags.
   (Classification assigned to Sergio.)
+* Exploit information in inline Java comments.
+  As a first step, do the same counting and classification as for @return tags.
+  (Classification assigned to Sergio.)
 * Exploit information in Javadoc text blocks (above the @param, @return, and
   @throws clauses), for all purposes.
 
