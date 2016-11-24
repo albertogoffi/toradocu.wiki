@@ -1,4 +1,4 @@
-This page reports the future directions to improve Toradocu.
+This page suggests the future directions to improve Toradocu.
 
 ### Tasks list
 A GitHub Projects record of who is doing what appears at
