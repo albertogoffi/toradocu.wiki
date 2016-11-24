@@ -27,7 +27,7 @@ https://github.com/albertogoffi/toradocu/projects/1
   @throws clauses), for all purposes.
 
 ### New applications
-* Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? To evaluate this, integrate Toradocu with Randoop. (Assigned to AJ / Time Estimate: 3-4 Weeks).
+* Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? To evaluate this, integrate Toradocu with Randoop. (Assigned to AJ / Time Estimate: 3-4 Weeks.)
 
 ### Generalizability
 * Extend the experimental evaluation by applying Toradocu to more (and
