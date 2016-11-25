@@ -121,7 +121,7 @@ standard output at the end of the script execution. You can use your favorite
 spreadsheet program to open the file and read the results.
 
 The script may ask you whether you want to remove the existing (old) summary:
-Replay 'y' to continue or stop the execution to avoid the deletion of the
+Reply `y` to continue or stop the execution to avoid the deletion of the
 existing summary.
 
 Each line in the summary has the following format:
