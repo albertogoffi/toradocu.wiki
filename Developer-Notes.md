@@ -133,8 +133,27 @@ At the end of the summary there is an overall report with:
   Toradocu
 * Number of methods analyzed with Toradocu
 * Number of comments (conditions) analyzed with Toradocu
-* Overall (average) Toradocu's precision
-* Overall (average) Toradocu's recall
+* Overall Toradocu's precision
+* Overall Toradocu's recall
+
+### Comparing different Toradocu parameters configuration
+
+To compare the results of Toradocu with different parameters configuration, run
+the following commands
+```
+sh stats/parameters_check.sh config_check_resutls.csv 0 2
+sh stats/parameters_check.py config_check_resutsl.csv > config_check_summary.csv
+```
+
+The first command runs Toradocu on the precision/recall test suite, multiple
+times with different parameters configuration. The script takes as input a file
+where to store results, lower bound and upper bound of edit distance threshold
+to use. The values to use for the removal cost are automatically derived from
+the values of edit distance threshold.
+
+The second command creates a summary of the results for an easy inspection. Open
+the summary file with your favorite spreadsheet program to see the overall
+precision and recall obtained with different parameter configurations.
 
 ## Code style
 
