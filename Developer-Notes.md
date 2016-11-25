@@ -114,14 +114,27 @@ public void testConcurrentHashMultiset() throws Exception {
 
 ### Summary of precision/recall tests
 
-To view a summary of the most recently run precision/recall tests, run
-```python3 summarize_precision_recall_tests.py```. Note that Python 3 is
-required to run the script. This will output a summary to standard output which
-can then be used to update the ```precision_recall_tests.xlsx```
-spreadsheet. This spreadsheet stores a history of previous precision/recall test
-results and can be used to track Toradocu's performance over time.
+To create a summary of the Toradocu's precision/recall, run
+```sh sh stats/precision_recall_summary.sh```.  This will produce a CSV file
+(using comma as separator). The path of the CSV summary is printed on the
+standard output at the end of the script execution. You can use your favorite
+spreadsheet program to open the file and read the results.
 
+The script may ask you whether you want to remove the existing (old) summary:
+Replay 'y' to continue or stop the execution to avoid the deletion of the
+existing summary.
 
+Each line in the summary has the following format:
+```METHOD,DISTANCE THRESHOLD,WORD REMOVAL COST,CORRECT TRANSLATIONS,WRONG
+TRANSLATIONS,EMPTY TRANSLATIONS,METHOD PRECISION,METHOD RECALL```
+
+At the end of the summary there is an overall report with:
+* Total number of correct, wrong, and missing comment translations made by
+  Toradocu
+* Number of methods analyzed with Toradocu
+* Number of comments (conditions) analyzed with Toradocu
+* Overall (average) Toradocu's precision
+* Overall (average) Toradocu's recall
 
 ## Code style
 
