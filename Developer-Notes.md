@@ -141,8 +141,8 @@ At the end of the summary there is an overall report with:
 To compare the results of Toradocu with different parameters configuration, run
 the following commands
 ```
-sh stats/parameters_check.sh config_check_results.csv 0 4
-sh stats/parameters_check.py config_check_results.csv > config_check_summary.csv
+bash stats/parameters_check.sh config_check_results.csv 0 4
+python stats/parameters_check.py config_check_results.csv > config_check_summary.csv
 ```
 
 The first command runs Toradocu on the precision/recall test suite, multiple
