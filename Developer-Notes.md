@@ -115,7 +115,7 @@ public void testConcurrentHashMultiset() throws Exception {
 ### Summary of precision/recall tests
 
 To create a summary of the Toradocu's precision/recall, run
-```sh stats/precision_recall_summary.sh```.  This will produce a CSV file
+```./stats/precision_recall_summary.sh```.  This will produce a CSV file
 (using comma as separator). The path of the CSV summary is printed on the
 standard output at the end of the script execution. You can use your favorite
 spreadsheet program to open the file and read the results.
