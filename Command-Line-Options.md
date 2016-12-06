@@ -23,9 +23,11 @@ Options marked with an asterisk (`*`) are mandatory.
 | `--condition-translation` | [`true/false`] Enable/disable the translation of the Javadoc comments. Default value: true. |
 | `--distance-threshold` | Only code elements with edit distance less than this threshold will be considered candidates for translation. Must be a positive integer number. Default value: 2. |
 | `--word-removal-cost` | Cost of a single word deletion in the edit distance algorithm. Must be a positive integer number. Default value: 1. |
+| `--remove-commas` | Remove commas before a Javadoc comment text is parsed. Default value: true. |
 | `--condition-translator-input` | File path to JSON file to be read as input of the condition translator. This option disables the Javadoc extractor. |
 | `--condition-translator-output` | File path where to save the condition translator output in JSON format. If not provided the result of the condition translation phase is printed on the standard output. |
 | `--expected-output` | Condition translator goal output file (in JSON format) used to compute Toradocu precision and recall. |
+| `--tcomment` | Instead of the standard Toradocu's condition translator, use @tComment as translation algorithm for translating the Javadoc comments. |
 
 ## Oracle Generator Options
 | Option | Description |

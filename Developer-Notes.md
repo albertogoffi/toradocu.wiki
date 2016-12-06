@@ -136,6 +136,17 @@ At the end of the summary there is an overall report with:
 * Overall Toradocu's precision
 * Overall Toradocu's recall
 
+### Summary of precision/recall tests using @tComment as comment translator
+
+It is possible to create a summary of the precision/recall using @tComment as
+condition translator. To create the summary run the script:
+```
+./stats/precision_recall_summary.sh
+```
+
+This script works in the same way as the standard precision/recall
+script. Please, refer to the previous section for more detail.
+
 ### Comparing different Toradocu parameters configuration
 
 To compare the results of Toradocu with different parameters configuration, run
