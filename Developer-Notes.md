@@ -141,7 +141,7 @@ At the end of the summary there is an overall report with:
 It is possible to create a summary of the precision/recall using @tComment as
 condition translator. To create the summary run the script:
 ```
-./stats/precision_recall_summary.sh
+./stats/precision_recall_tcomment_summary.sh
 ```
 
 This script works in the same way as the standard precision/recall
