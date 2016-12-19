@@ -19,9 +19,11 @@ We hypothesize that this will have the following benefits to Randoop:
     * more error-revealing tests generated, when Randoop would have mis-categorized the test as passing based on it throwing an exception, when in fact the exception is the correct behavior for the given input.
 
 Implementation task: integrate Toradocu with Randoop.
- * Use method preconditions to filter out some potential tests without ever creating them.
+1. Add Randoop command-line argument that allows Randoop to receive JSON output from running Toradocu with `--javadoc-extractor-output`.
+2. Modify Randoop so that it
+ * Uses method preconditions to filter out some potential tests without ever creating them.
  * Use method postconditions as contracts for particular methods.
-This requires new command-line arguments to Randoop to pass the information.
+
 
 To evaluate the research question, run Randoop on many programs/libraries (TODO: which ones?), with the new functionality disabled and with the new functionality enabled.  Measure:
  * bugs found:  how many new bugs are detected when Randoop is provided the extra pre- and post-conditions
