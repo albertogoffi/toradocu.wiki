@@ -22,8 +22,8 @@ Implementation task: integrate Toradocu with Randoop.
 
 1. Add Randoop command-line argument that allows Randoop to receive JSON output from running Toradocu with `--condition-translator-output`.
 2. Modify Randoop so that it
- * Uses method preconditions to filter out some potential tests without ever creating them.
- * Use method postconditions as contracts for particular methods.
+ * Uses method param-tags as pre-conditions to filter out some potential tests without ever creating them. Should check condition on argument during generation and only generate sequence if selected argument satisfies condition.
+ * Use method throws-tags as (post-condition) contracts for particular methods.  If call satisfies condition then exception is expected, despite classification otherwise. 
 
 
 To evaluate the research question, run Randoop on many programs/libraries (TODO: which ones?), with the new functionality disabled and with the new functionality enabled.  Measure:
