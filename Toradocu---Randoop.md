@@ -33,3 +33,14 @@ To evaluate the research question, run Randoop on many programs/libraries (TODO:
     * run time to generate a given number of tests
     * number of tests generated in a given period of time
 Depending on its command-line arguments, Randoop is biased toward avoiding false positives or false negatives.  We probably want to measure with multiple different command-line arguments to see in which configuration Randoop helps most.
+
+### Running experiments with Toradocu input to Randoop
+
+````bash
+java -jar ../build/libs/toradocu-1.0-all.jar \
+  --target-class net.Connection \
+  --source-dir src --class-dir src \
+  --condition-translator-output toradocu-connection.json \
+  --oracle-generation false \
+  --export-conditions connection-conditions
+````
