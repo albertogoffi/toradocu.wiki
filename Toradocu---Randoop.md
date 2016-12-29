@@ -36,11 +36,11 @@ Depending on its command-line arguments, Randoop is biased toward avoiding false
 
 ### Running experiments with Toradocu input to Randoop
 
-````bash
-java -jar ../build/libs/toradocu-1.0-all.jar \
+````
+java -jar $(TORADOCU_PATH)/toradocu-1.0-all.jar \
   --target-class net.Connection \
   --source-dir src --class-dir src \
-  --condition-translator-output toradocu-connection.json \
+  --condition-translator-output condition.json \
   --oracle-generation false \
-  --export-conditions connection-conditions
+  --export-conditions condition-methods
 ````
