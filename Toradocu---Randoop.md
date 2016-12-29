@@ -36,7 +36,7 @@ Depending on its command-line arguments, Randoop is biased toward avoiding false
 
 ### Running experiments with Toradocu input to Randoop
 
-````
+````bash
 java -jar $TORADOCU_JAR \
         --target-class $TARGET \
         --source-dir $SOURCEDIR --class-dir $CLASSDIR \
