@@ -34,13 +34,21 @@ To evaluate the research question, run Randoop on many programs/libraries (TODO:
     * number of tests generated in a given period of time
 Depending on its command-line arguments, Randoop is biased toward avoiding false positives or false negatives.  We probably want to measure with multiple different command-line arguments to see in which configuration Randoop helps most.
 
-### Running experiments with Toradocu input to Randoop
+### Running Toradocu to generate input to Randoop
+
+Define the variables 
+- `TORADOCU_JAR` to be the path to the fat jar file for Toradocu
+- `TARGET` to the fully qualified name of the class for which conditions are to be generated (e.g., `net.Connection`)
+- `SOURCE_DIR` to be the path to the directory where the class definition (.java file) is located. (For `net.Connection` this should be the parent directory of the `net` directory.)
+- `CLASS_DIR` to be the path to the directory where the class file is located. (For `net.Connection` this should be the parent directory of the `net` directory.)
+- `OUTPUT_DIR` the path where generated files are to be written
 
 ````bash
+mkdir -p $OUTPUT_DIR
 java -jar $TORADOCU_JAR \
         --target-class $TARGET \
         --source-dir $SOURCEDIR --class-dir $CLASSDIR \
-        --condition-translator-output $OUT/condition.json \
+        --condition-translator-output $OUTPUT_DIR/condition.json \
         --oracle-generation false \
-        --export-conditions $OUT
+        --export-conditions $OUTPUT_DIR
 ````
