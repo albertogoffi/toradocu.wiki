@@ -52,3 +52,19 @@ java -jar $TORADOCU_JAR \
         --oracle-generation false \
         --export-conditions $OUTPUT_DIR
 ````
+
+### Running Randoop on Toradocu output
+
+In addition to `CLASSDIR`, `OUTPUT_DIR` and `TARGET` from above, define
+- `TESTDIR` as the path to the directory where generated tests are written, and
+- `RANDOOP_JAR` as the path to the Randoop fat jar.
+
+````bash
+mkdir -p $TESTDIR
+java -ea -cp $CLASSDIR:$RANDOOP_JAR \
+   --testclass=$TARGET \
+   --toradocu-conditions=$OUTPUT_DIR/condition.json \
+   --timelimit=30 \
+   --outputlimit=200 \
+   --junit-output-dir=$TESTDIR
+````
