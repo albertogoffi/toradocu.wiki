@@ -68,3 +68,5 @@ java -ea -cp $CLASSDIR:$RANDOOP_JAR \
    --outputlimit=200 \
    --junit-output-dir=$TESTDIR
 ````
+
+Randoop is able to take more than one `--toradocu-conditions` argument.
