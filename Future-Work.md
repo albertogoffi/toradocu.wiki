@@ -25,6 +25,9 @@ https://github.com/albertogoffi/toradocu/projects/1
   (Classification assigned to Sergio.)
 * Exploit information in Javadoc text blocks (above the @param, @return, and
   @throws clauses), for all purposes.
+* Check the behavioral subtyping. Looking at the Javadoc comments, make sure
+  that a subtype's method widens the constraint that the same method has in the
+  supertype.
 
 ### New applications
 * Can automatic test case generators benefit from the knowledge that Toradocu extracts to guide their input generation? To evaluate this, integrate Toradocu with Randoop. (Assigned to AJ / Time Estimate: 3-4 Weeks.)
