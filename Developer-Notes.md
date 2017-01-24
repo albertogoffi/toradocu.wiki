@@ -115,7 +115,10 @@ public void testConcurrentHashMultiset() throws Exception {
 ### Summary of precision/recall tests
 
 To create a summary of the Toradocu's precision/recall, run
-```./stats/precision_recall_summary.sh```.  This will produce a CSV file
+```
+./stats/precision_recall_summary.sh
+```
+This will produce a CSV file
 (using comma as separator). The path of the CSV summary is printed on the
 standard output at the end of the script execution. You can use your favorite
 spreadsheet program to open the file and read the results.
@@ -125,8 +128,9 @@ Reply `y` to continue or stop the execution to avoid the deletion of the
 existing summary.
 
 Each line in the summary has the following format:
-```METHOD,DISTANCE THRESHOLD,WORD REMOVAL COST,CORRECT TRANSLATIONS,WRONG
-TRANSLATIONS,EMPTY TRANSLATIONS,METHOD PRECISION,METHOD RECALL```
+```
+METHOD,DISTANCE THRESHOLD,WORD REMOVAL COST,CORRECT TRANSLATIONS,WRONG TRANSLATIONS,EMPTY TRANSLATIONS,METHOD PRECISION,METHOD RECALL
+```
 
 At the end of the summary there is an overall report with:
 * Total number of correct, wrong, and missing comment translations made by
@@ -135,6 +139,20 @@ At the end of the summary there is an overall report with:
 * Number of comments (conditions) analyzed with Toradocu
 * Overall Toradocu's precision
 * Overall Toradocu's recall
+
+#### Note about Toradocu version 0.1.
+
+To create a summary of the precision/recall of Toradocu 0.1 (old and discontinued version) run
+the following commands
+```
+git clone http://github.com/albertogoffi/toradocu.git
+cd toradocu && git checkout version0.1
+sh precision_recall_summary.sh
+open results.csv
+```
+
+Results are saved in a CSV file `results.csv`. For a description of the format of the file refer
+to the previous section.
 
 ### Summary of precision/recall tests using @tComment as comment translator
 
