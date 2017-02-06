@@ -8,6 +8,7 @@ Options marked with an asterisk (`*`) are mandatory.
 | `--source-dir` * | Directory containing source files of the system under test (the system that includes the target class). |
 | `--class-dir` * | Directory containing binary files of the system under test (the system that includes the target class). |
 | `--stats-file` | File path where to save Toradocu statistics in CSV format. |
+| `--silent` | Do not produce any output if there is no translated comment. |
 | `--help` `-h` | Print the list of available options. |
 | `--debug` | Enable fine-grained logging. |
 
