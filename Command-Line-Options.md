@@ -1,3 +1,5 @@
+**This documentation might be outdated. Please refer to [[this document|https://github.com/albertogoffi/toradocu/blob/master/doc/Command-Line-Options.md]] for the most updated version that describes the current behavior.**
+
 # Toradocu Command Line Options
 Options marked with an asterisk (`*`) are mandatory.
 
