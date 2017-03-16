@@ -116,7 +116,7 @@ public void testConcurrentHashMultiset() throws Exception {
 
 To create a summary of the Toradocu's precision/recall, run
 ```
-./stats/precision_recall_summary.sh
+./stats/precision_recall_summary.sh current
 ```
 This will produce a CSV file
 (using comma as separator). The path of the CSV summary is printed on the
@@ -129,49 +129,53 @@ existing summary.
 
 Each line in the summary has the following format:
 ```
-METHOD,DISTANCE THRESHOLD,WORD REMOVAL COST,CORRECT TRANSLATIONS,WRONG TRANSLATIONS,EMPTY TRANSLATIONS,METHOD PRECISION,METHOD RECALL
+METHOD,DISTANCE THRESHOLD,REMOVAL COST,CORRECT THROWS CONDITIONS,WRONG THROWS CONDITIONS,MISSING THROWS CONDITIONS,THROWS PRECISION,THROWS RECALL,CORRECT PARAM CONDITIONS,WRONG PARAM CONDITIONS,MISSING PARAM CONDITIONS,PARAMPRECISION,PARAM RECALL,CORRECT RETURN CONDITIONS,WRONG RETURN CONDITIONS,MISSING RETURN CONDITIONS,RETURN PRECISION,RETURN RECALL,CORRECT CONDITIONS,WRONG CONDITIONS,MISSING CONDITIONS,PRECISION,RECALL
 ```
 
 At the end of the summary there is an overall report with:
-* Total number of correct, wrong, and missing comment translations made by
-  Toradocu
-* Number of methods analyzed with Toradocu
-* Number of comments (conditions) analyzed with Toradocu
-* Overall Toradocu's precision
-* Overall Toradocu's recall
+* Number of methods analyzed with Toradocu.
+* Number of @param, @return, and @throws comments analyzed with Toradocu.
+* Toradocu's precision and recall on @param, @return, and @throws comments.
+* Overall Toradocu's precision and recall.
 
 #### Note about Toradocu version 0.1.
 
-To create a summary of the precision/recall of Toradocu 0.1 (old and discontinued version) run
-the following commands
+To create a summary of the precision/recall of Toradocu 0.1 (old and discontinued version) run the following commands
 ```
 git clone http://github.com/albertogoffi/toradocu.git
 cd toradocu && git checkout version0.1
-sh precision_recall_summary.sh
-open results.csv
+./precision_recall_summary.sh
 ```
 
-Results are saved in a CSV file `results.csv`. For a description of the format of the file refer
-to the previous section.
+Results are saved in the CSV file `results.csv`. Each line in the summary has the following format:
+```
+METHOD,CORRECT CONDITIONS,WRONG CONDITIONS,MISSING CONDITIONS
+```
+Since Toradocu v0.1 was supporting only @throws comment, those numbers in the report file refer only to that kind of comments.
+
+At the bottom of the file there is an overall report with:
+* Number of methods analyzed with Toradocu.
+* Number of @throws comments (conditions) analyzed with Toradocu.
+* Toradocu's precision and recall @throws comments.
 
 ### Summary of precision/recall tests using @tComment as comment translator
 
 It is possible to create a summary of the precision/recall using @tComment as
 condition translator. To create the summary run the script:
 ```
-./stats/precision_recall_tcomment_summary.sh
+./stats/precision_recall_summary.sh tcomment
 ```
 
 This script works in the same way as the standard precision/recall
-script. Please, refer to the previous section for more detail.
+script. Please, refer to the previous section for more detail about the format and the content of the ouput file.
 
 ### Comparing different Toradocu parameters configuration
 
 To compare the results of Toradocu with different parameters configuration, run
 the following commands
 ```
-bash stats/parameters_check.sh config_check_results.csv 0 4
-python stats/parameters_check.py config_check_results.csv > config_check_summary.csv
+./stats/parameters_check.sh config_check_results.csv 0 6
+python stats/parameters_check.py config_check_results.csv >config_check_summary.csv
 ```
 
 The first command runs Toradocu on the precision/recall test suite, multiple
@@ -180,8 +184,7 @@ where to store results, lower bound and upper bound of edit distance threshold
 to use. The values to use for the removal cost are automatically derived from
 the values of edit distance threshold.
 
-The second command creates a summary of the results for an easy inspection. Open
-the summary file with your favorite spreadsheet program to see the overall
+The second command creates a summary of the results for an easy inspection. Open the summary file with your favorite spreadsheet program to see the overall
 precision and recall obtained with different parameter configurations.
 
 ## Code style
