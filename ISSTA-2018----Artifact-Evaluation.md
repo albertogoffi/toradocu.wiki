@@ -29,14 +29,28 @@ These steps will run the experiments described in Section 5, and will produce Ta
    cd toradocu
    ./gradlew shadowJar
    ```
-2. Run experiments with `@tComment` and produce its result file:
+2. Run experiments with `Toradocu` and produce its result file:
+   ```
+   ./stats/precision_recall_summary.sh toradocu_semantics
+   ```
+   This takes about 16 minutes and creates file `results_semantics.csv`.
+
+3. Run experiments with `@tComment` and produce its result file:
    ```
    ./stats/precision_recall_summary.sh tcomment
    ```
    This takes about 5 minutes and creates file `results_tcomment.csv`.
    Some of the tests fail, this is expected and does not alter precision/recall numbers. **TODO Can we remove failing assertions??**
 
-3. Run experiments with `OldToradocu` and produce its result file:
+<!-- 4. Run experiments with `Toradocu` without its semantic-matching component and produce its result file: **TODO we do not have this in the paper though. Remove it?**
+   ```
+   git checkout master
+   ./stats/precision_recall_summary.sh toradocu
+   ```
+   This takes about 13 minutes and creates file `results.csv`.
+   Some of the tests fail, this is expected and does not alter precision/recall numbers. **TODO Fix assertions**
+-->
+4. Run experiments with `OldToradocu` and produce its result file:
    ```
    git checkout version0.1
    ./precision_recall_summary.sh
@@ -44,18 +58,6 @@ These steps will run the experiments described in Section 5, and will produce Ta
    ```
    This takes about 4.5 minutes and creates file `results_toradocu.csv`.
 
-4. Run experiments with `Toradocu` without its semantic-matching component and produce its result file: **TODO we do not have this in the paper though. Remove it?**
-   ```
-   git checkout master
-   ./stats/precision_recall_summary.sh toradocu
-   ```
-   This takes about 13 minutes and creates file `results.csv`.
-   Some of the tests fail, this is expected and does not alter precision/recall numbers. **TODO Fix assertions**
-4. Run experiments with `Toradocu` and produce its result file:
-   ```
-   ./stats/precision_recall_summary.sh toradocu_semantics
-   ```
-   This takes about 16 minutes and creates file `results_semantics.csv`.
 
 Once all the CSV files with results are created, in the Toradocu folder run the command:
 ```
