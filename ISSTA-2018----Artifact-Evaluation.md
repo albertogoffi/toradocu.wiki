@@ -21,8 +21,6 @@ This will create a jar containing `Toradocu` and all its dependencies in `torado
  
 These steps will run the experiments described in Section 5, and will produce Table 2 in the paper.
 
-//in  using  latex tables and macros, you first need to create the results CSV files for @tComment, OldToradocu, //and ToradocuPlus; then, proceed with the creation of the latex files.
-
 1. Clone the Toradocu repository (skip if you built it already):
    ```
    git clone https://github.com/albertogoffi/toradocu.git
@@ -61,15 +59,14 @@ Once all the CSV files with results are created, in the Toradocu folder run the 
 ./stats/latex.sh paper
 ```
 You can inspect file `accuracy-table.tex` in the `latex` folder to see the results of Table 2 of the paper.
+P.S. Notice that OldToradocu has slightly worse precision than what we reported in our submission. We found a minor bug in our older script, we will update the results in the preparation of the camera ready.
 
-# Reproduce Randoop and Randoop+JDoctor experiments
-Our evaluation setup (with instructions) can be found at this link:
+# Reproduce Randoop and Randoop+Toradocu experiments
+These instructions would allow you to reproduce the results reported in Section 6. However, keep in mind that it took us **several weeks of manual effort** to produce the results. We provide links to our repositories mainly for you to assess how we ran the evaluation process:
 
 https://gitlab.cs.washington.edu/randoop/toradocu-manual-evaluation-may-2017.git
 
-You can follow the instructions to reproduce our results reported in section 6. However, keep in mind this is time consuming and requires manual human effort.
-
-A much easier way to verify how the integration between Randoop and Toradocu works is to try our toy example:
+A much easier way to verify how the integration between `Randoop` and `Toradocu` works is to run the tools on a toy example:
 
 https://github.com/ariannab/toyproject.git
 
