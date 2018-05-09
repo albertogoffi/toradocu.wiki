@@ -1,0 +1,63 @@
+# IMPORTANT NOTE
+
+The ISSTA submission calls our technique `JDoctor` to keep our identity confidential. The artifact instead uses the real name of the project, `Toradocu`. What we refer to as `OldToradocu` in this document is what in the paper submission we call `Toradocu` instead, and in essence it is the status of the project at the ISSTA 2016 paper.
+
+# System Requirements
+
+Toradocu requires `Java JDK 1.8` and `Python 2.7+`. 
+It has been tested on Ubuntu and macOS.
+
+# Building `Toradocu`
+
+Clone the master branch of the Toradocu repository and build the jar using gradle:
+```
+git clone https://github.com/albertogoffi/toradocu.git 
+cd toradocu
+./gradlew shadowJar
+```
+This will create a jar containing `Toradocu` and all its dependencies in `toradocu/build/libs/toradocu-1.0-all.jar`.
+
+# Reproduce accuracy experiment 
+ 
+These steps will run the experiments described in Section 5, and will produce Table 2 in the paper.
+
+//in  using  latex tables and macros, you first need to create the results CSV files for @tComment, OldToradocu, //and ToradocuPlus; then, proceed with the creation of the latex files.
+
+1. Clone the Toradocu repository (skip if you built it already):
+   ```
+   git clone https://github.com/albertogoffi/toradocu.git
+   cd toradocu
+   ```
+2. Run experiments with `@tComment` and produce its result file:
+   ```
+   ./stats/precision_recall_summary.sh tcomment
+   ```
+   This takes about 5 minutes and creates file `results_tcomment.csv`.
+   Some of the tests fail, this is expected and does not alter precision/recall numbers. **TODO Can we remove failing assertions??**
+
+3. Run experiments with `OldToradocu` and produce its result file:
+   ```
+   git checkout version0.1
+   ./precision_recall_summary.sh
+   mv results.csv results_toradocu-0.1.csv
+   ```
+   This takes about 4.5 minutes and creates file `results_toradocu.csv`.
+
+4. Run experiments with `Toradocu` without its semantic-matching component and produce its result file: **TODO we do not have this in the paper though. Remove it?**
+   ```
+   git checkout master
+   ./stats/precision_recall_summary.sh toradocu
+   ```
+   This takes about 13 minutes and creates file `results.csv`.
+   Some of the tests fail, this is expected and does not alter precision/recall numbers. **TODO Fix assertions**
+4. Run experiments with `Toradocu` and produce its result file:
+   ```
+   ./stats/precision_recall_summary.sh toradocu_semantics
+   ```
+   This takes about 16 minutes and creates file `results_semantics.csv`.
+
+Once all the CSV files with results are created, in the Toradocu folder run the command:
+```
+./stats/latex.sh paper
+```
+You can inspect file `accuracy-table.tex` in the `latex` folder to see the results of Table 2 of the paper.
