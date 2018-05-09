@@ -67,9 +67,9 @@ Our evaluation setup (with instructions) can be found at this link:
 
 https://gitlab.cs.washington.edu/randoop/toradocu-manual-evaluation-may-2017.git
 
-You can follow the instructions to reproduce our result reported in section 6. However, keep in mind this is time consuming and requires manual human effort.
+You can follow the instructions to reproduce our results reported in section 6. However, keep in mind this is time consuming and requires manual human effort.
 
-An way easier way to verify how the integration between Randoop and Toradocu works is to try our toy example:
+A much easier way to verify how the integration between Randoop and Toradocu works is to try our toy example:
 
 https://github.com/ariannab/toyproject.git
 
