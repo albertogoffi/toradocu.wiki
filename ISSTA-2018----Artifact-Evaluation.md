@@ -56,7 +56,7 @@ These steps will run the experiments described in Section 5, and will produce Ta
    ./precision_recall_summary.sh
    mv results.csv results_toradocu-0.1.csv
    ```
-   This takes about 4.5 minutes and creates file `results_toradocu.csv`.
+   This takes about 4.5 minutes and creates file `results_toradocu.csv`. **TODO This is incoherent according to the mv command. Anyway if we rename the result file it must be changed also in latex script**
 
 
 Once all the CSV files with results are created, in the Toradocu folder run the command:
