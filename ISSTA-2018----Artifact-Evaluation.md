@@ -7,27 +7,16 @@ The ISSTA submission calls our technique `JDoctor` to keep our identity confiden
 Toradocu requires `Java JDK 1.8` and `Python 2.7+`. 
 It has been tested on Ubuntu and macOS.
 
-# Building `Toradocu`
-
-Clone the master branch of the Toradocu repository and build the jar using gradle:
-```
-git clone https://github.com/albertogoffi/toradocu.git 
-cd toradocu
-./gradlew shadowJar
-```
-This will create a jar containing `Toradocu` and all its dependencies in `toradocu/build/libs/toradocu-1.0-all.jar`.
-
 **NOTE**: When you build `Toradocu` for the first time the build file will download the `Glove` models from our repository. This will take some time, as the models contain approximately 1GB of information.
 
 # Reproduce accuracy experiment 
  
 These steps will run the experiments described in Section 5, and will produce Table 2 in the paper.
 
-1. Clone and build `Toradocu` (skip if you built it already):
+1. Clone `Toradocu` and move to its folder:
    ```
    git clone https://github.com/albertogoffi/toradocu.git
    cd toradocu
-   ./gradlew shadowJar
    ```
 2. Run experiments with `Toradocu` and produce its result file:
    ```
@@ -77,3 +66,20 @@ A much easier way to verify how the integration between `Randoop` and `Toradocu`
 https://github.com/ariannab/toyproject.git
 
 
+# Running `Toradocu` on any class
+
+You may wish to try Toradocu on a particular class you desire. In order to do so, you need to build the fat jar.
+
+Clone the master branch of the Toradocu repository if you didn't already:
+```
+git clone https://github.com/albertogoffi/toradocu.git 
+```
+
+and build the jar using gradle:
+```
+cd toradocu
+./gradlew shadowJar
+```
+This will create a jar containing `Toradocu` and all its dependencies in `toradocu/build/libs/toradocu-1.0-all.jar`. 
+
+**TODO add command to execute Toradocu**
