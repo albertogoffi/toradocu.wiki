@@ -61,3 +61,16 @@ Once all the CSV files with results are created, in the Toradocu folder run the 
 ./stats/latex.sh paper
 ```
 You can inspect file `accuracy-table.tex` in the `latex` folder to see the results of Table 2 of the paper.
+
+# Reproduce Randoop and Randoop+JDoctor experiments
+Our evaluation setup (with instructions) can be found at this link:
+
+https://gitlab.cs.washington.edu/randoop/toradocu-manual-evaluation-may-2017.git
+
+You can follow the instructions to reproduce our result reported in section 6. However, keep in mind this is time consuming and requires manual human effort.
+
+An way easier way to verify how the integration between Randoop and Toradocu works is to try our toy example:
+
+https://github.com/ariannab/toyproject.git
+
+
