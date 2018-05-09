@@ -17,14 +17,17 @@ cd toradocu
 ```
 This will create a jar containing `Toradocu` and all its dependencies in `toradocu/build/libs/toradocu-1.0-all.jar`.
 
+**NOTE**: When you build `Toradocu` for the first time the build file will download the `Glove` models from our repository. This will take some time, as the models contain approximately 1GB of information.
+
 # Reproduce accuracy experiment 
  
 These steps will run the experiments described in Section 5, and will produce Table 2 in the paper.
 
-1. Clone the Toradocu repository (skip if you built it already):
+1. Clone and build `Toradocu` (skip if you built it already):
    ```
    git clone https://github.com/albertogoffi/toradocu.git
    cd toradocu
+   ./gradlew shadowJar
    ```
 2. Run experiments with `@tComment` and produce its result file:
    ```
