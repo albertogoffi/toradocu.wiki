@@ -1,6 +1,7 @@
 # IMPORTANT NOTE
 
-The ISSTA submission calls our technique `JDoctor` to keep our identity confidential. The artifact instead uses the real name of the project, `Toradocu`. What we refer to as `OldToradocu` in this document is what in the paper submission we call `Toradocu` instead, and in essence it is the status of the project at the ISSTA 2016 paper.
+For anonymity, the ISSTA submission calls our technique `JDoctor`. The artifact instead uses the real name of the project, `Toradocu`.
+This document uses `OldToradocu` for what the paper calls `Toradocu` instead, which is the status of the project asof the ISSTA 2016 paper.
 
 # System Requirements
 
@@ -23,25 +24,22 @@ This takes about 10 minutes to complete since it creates a jar containing `Torad
  
 These steps run the experiments described in Section 5, and produce Table 2 in the paper.
 
-1. If you didn't already, clone `Toradocu` and move to its folder (ignore if you followed `Building Toradocu` task):
-   ```
-   git clone https://github.com/albertogoffi/toradocu.git
-   cd toradocu
-   ```
-2. Run experiments with `Toradocu` and produce its result file:
+Run these commands in the `toradocu` folder.
+
+1. Run experiments with `Toradocu` and produce its result file:
    ```
    ./stats/precision_recall_summary.sh toradocu_semantics
    ```
    This takes about 16 minutes and creates file `results_semantics.csv`.
 
-3. Run experiments with `@tComment` and produce its result file:
+2. Run experiments with `@tComment` and produce its result file:
    ```
    ./stats/precision_recall_summary.sh tcomment
    ```
    This takes about 5 minutes and creates file `results_tcomment.csv`.
    Some of the tests fail, which is expected since tComment test suite oracles are the same of Toradocu. _This does not alter precision/recall numbers._ 
 
-<!-- 4. Run experiments with `Toradocu` without its semantic-matching component and produce its result file: **TODO we do not have this in the paper though. Remove it?**
+<!-- 3. Run experiments with `Toradocu` without its semantic-matching component and produce its result file: **TODO we do not have this in the paper though. Remove it?**
    ```
    git checkout master
    ./stats/precision_recall_summary.sh toradocu
@@ -49,23 +47,23 @@ These steps run the experiments described in Section 5, and produce Table 2 in t
    This takes about 13 minutes and creates file `results.csv`.
    Some of the tests fail, this is expected and does not alter precision/recall numbers. **TODO Fix assertions**
 -->
-4. Run experiments with `OldToradocu` and produce its result file:
+3. Run experiments with `OldToradocu`, produce its result file, and return to the master branch:
    ```
    git checkout version0.1
    ./precision_recall_summary.sh
+   git checkout master
    ```
    This takes about 4.5 minutes and creates file `results_toradocu-1.0.csv`. 
 
-Once all the CSV files with results are created, go back to master branch and run the script that produced the result table:
+Once all the CSV files with results are created, run the script that produces the result table:
 ```
-git checkout master
 ./stats/latex.sh paper
 ```
-If you have already built the fat jar, you will be asked if you want to replace it: answer `no`.
+If you are asked whether to replace the fat jar, answer `no`.
 
 Once completed, you can inspect file `accuracy-table.tex` in the `latex` folder to see the results of Table 2 of the paper.
 
-_P.S. Notice that OldToradocu has slightly worse precision and recall than what we reported in our submission. We found a minor bug in our older script, we will update the results in the preparation of the camera ready._
+**Note:**  _OldToradocu has slightly worse precision and recall than what we reported in our submission. We found a minor bug in our older script. We will update the results in the preparation of the camera ready._
 
 # Reproduce Randoop and Randoop+Toradocu experiments
 These instructions would allow you to reproduce the results reported in Section 6. However, keep in mind that it took us **several weeks of manual effort** to produce the results. We provide links to our repositories mainly for you to assess how we ran the evaluation process:
@@ -79,11 +77,9 @@ https://github.com/ariannab/toyproject.git
 
 # Running Toradocu on any class
 
-You may wish to try Toradocu on a particular class you desire. 
+First, follow the instructions for building Toradocu if you haven't already.
 
-First, follow the instructions for building `Toradocu` if you haven't already.
-
-A typical invocation of `Toradocu` on a class `MyClass` of a certain `project` looks like this:
+To run Toradocu on a class `MyClass` of in a certain `project`:
 ```
 java -jar jdoctor-1.0-all.jar \
    --target-class mypackage.MyClass \
