@@ -9,11 +9,19 @@ It has been tested on Ubuntu and macOS.
 
 **NOTE**: When you build `Toradocu` for the first time the build file will download the `Glove` models from our repository. This will take some time, as the models contain approximately 1GB of information.
 
+# Building Toradocu
+
+Clone the `Toradocu` repository and build the fat jar with gradle:
+```
+git clone https://github.com/albertogoffi/toradocu.git 
+cd toradocu
+./gradlew shadowJar
+``` 
 # Reproduce accuracy experiment 
  
-These steps will run the experiments described in Section 5, and will produce Table 2 in the paper.
+These steps run the experiments described in Section 5, and produce Table 2 in the paper.
 
-1. Clone `Toradocu` and move to its folder:
+1. Clone `Toradocu` if you haven't already, then move to its folder:
    ```
    git clone https://github.com/albertogoffi/toradocu.git
    cd toradocu
@@ -29,7 +37,7 @@ These steps will run the experiments described in Section 5, and will produce Ta
    ./stats/precision_recall_summary.sh tcomment
    ```
    This takes about 5 minutes and creates file `results_tcomment.csv`.
-   Some of the tests fail, this is expected and does not alter precision/recall numbers. **TODO Can we remove failing assertions??**
+   Some of the tests fail, which is expected since tComment test suite oracles are the same of Toradocu. _This does not alter precision/recall numbers._ 
 
 <!-- 4. Run experiments with `Toradocu` without its semantic-matching component and produce its result file: **TODO we do not have this in the paper though. Remove it?**
    ```
@@ -71,12 +79,7 @@ https://github.com/ariannab/toyproject.git
 
 You may wish to try Toradocu on a particular class you desire. 
 
-If you haven't already reproduced the accuracy results you need to clone the `Toradocu` repository and build the fat jar with gradle:
-```
-git clone https://github.com/albertogoffi/toradocu.git 
-cd toradocu
-./gradlew shadowJar
-``` 
+First, follow the instructions for building `Toradocu` if you haven't already.
 
 A typical invocation of `Toradocu` on a class `MyClass` of a certain `project` looks like this:
 ```
