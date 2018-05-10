@@ -57,7 +57,7 @@ The script takes about 10 minutes to complete since it creates a fat jar contain
 
 Once completed, you can inspect file `accuracy-table.tex` in the `latex` folder to see the results of Table 2 of the paper.
 
-P.S. Notice that OldToradocu and tComment have slightly different precision/recall values according to what we reported in our submission. We found a minor bug in our older script, we will update the results in the preparation of the camera ready.
+_P.S. Notice that OldToradocu and tComment have slightly different precision/recall values according to what we reported in our submission. We found a minor bug in our older script, we will update the results in the preparation of the camera ready._
 
 # Reproduce Randoop and Randoop+Toradocu experiments
 These instructions would allow you to reproduce the results reported in Section 6. However, keep in mind that it took us **several weeks of manual effort** to produce the results. We provide links to our repositories mainly for you to assess how we ran the evaluation process:
@@ -81,18 +81,20 @@ cd toradocu
 ``` 
 
 A typical invocation of `Toradocu` on a class `MyClass` looks like this:
-
+```
 java -jar jdoctor-1.0-all.jar \
    --target-class mypackage.MyClass \
    --source-dir project/src \
    --class-dir project/bin 
+```
 
 For example:
-
+```
 java -jar build/libs/jdoctor-1.0-all.jar \
 --target-class org.apache.commons.collections4.map.LRUMap \
 --source-dir src/test/resources/src/commons-collections4-4.1-src/src/main/java \
 --class-dir src/test/resources/bin/commons-collections4-4.1.jar
+```
 
 The terminal shows the output in a few seconds. It is formatted as JSON and 
 contains the produced conditions for every method in the class. For each
