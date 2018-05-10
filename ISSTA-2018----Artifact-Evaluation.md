@@ -78,7 +78,7 @@ cd toradocu
 ./gradlew shadowJar
 ``` 
 
-A typical invocation of `Toradocu` on a class `MyClass` looks like this:
+A typical invocation of `Toradocu` on a class `MyClass` of a certain `project` looks like this:
 ```
 java -jar jdoctor-1.0-all.jar \
    --target-class mypackage.MyClass \
