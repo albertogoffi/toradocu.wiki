@@ -17,6 +17,8 @@ git clone https://github.com/albertogoffi/toradocu.git
 cd toradocu
 ./gradlew shadowJar
 ``` 
+This takes about 10 minutes to complete since it creates a jar containing `Toradocu` and all its dependencies in `toradocu/build/libs/toradocu-1.0-all.jar`.
+
 # Reproduce accuracy experiment 
  
 These steps run the experiments described in Section 5, and produce Table 2 in the paper.
@@ -59,7 +61,7 @@ Once all the CSV files with results are created, go back to master branch and ru
 git checkout master
 ./stats/latex.sh paper
 ```
-The script takes about 10 minutes to complete since it creates a fat jar containing `Toradocu` and all its dependencies in `toradocu/build/libs/toradocu-1.0-all.jar`.
+If you have already built the fat jar, you will be asked if you want to replace it: answer `no`.
 
 Once completed, you can inspect file `accuracy-table.tex` in the `latex` folder to see the results of Table 2 of the paper.
 
