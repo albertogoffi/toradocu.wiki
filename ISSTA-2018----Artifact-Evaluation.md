@@ -44,7 +44,7 @@ These steps will run the experiments described in Section 5, and will produce Ta
    git checkout version0.1
    ./precision_recall_summary.sh
    ```
-   This takes about 4.5 minutes and creates file `results_toradocu.csv`. 
+   This takes about 4.5 minutes and creates file `results_toradocu-1.0.csv`. 
 
 Once all the CSV files with results are created, go back to master branch and run the script that produced the result table:
 ```
