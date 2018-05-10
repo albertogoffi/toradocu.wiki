@@ -55,7 +55,7 @@ The script takes about 10 minutes to complete since it creates a fat jar contain
 
 Once completed, you can inspect file `accuracy-table.tex` in the `latex` folder to see the results of Table 2 of the paper.
 
-_P.S. Notice that OldToradocu and tComment have slightly different precision/recall values according to what we reported in our submission. We found a minor bug in our older script, we will update the results in the preparation of the camera ready._
+_P.S. Notice that OldToradocu has slightly worse precision and recall than what we reported in our submission. We found a minor bug in our older script, we will update the results in the preparation of the camera ready._
 
 # Reproduce Randoop and Randoop+Toradocu experiments
 These instructions would allow you to reproduce the results reported in Section 6. However, keep in mind that it took us **several weeks of manual effort** to produce the results. We provide links to our repositories mainly for you to assess how we ran the evaluation process:
