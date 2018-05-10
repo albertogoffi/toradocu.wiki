@@ -43,10 +43,8 @@ These steps will run the experiments described in Section 5, and will produce Ta
    ```
    git checkout version0.1
    ./precision_recall_summary.sh
-   mv results.csv results_toradocu-0.1.csv
    ```
-   This takes about 4.5 minutes and creates file `results_toradocu.csv`. **TODO This is incoherent according to the mv command. Anyway if we rename the result file it must be changed also in latex script**
-
+   This takes about 4.5 minutes and creates file `results_toradocu.csv`. 
 
 Once all the CSV files with results are created, go back to master branch and run the script that produced the result table:
 ```
