@@ -23,7 +23,7 @@ This takes about 10 minutes to complete since it creates a jar containing `Torad
  
 These steps run the experiments described in Section 5, and produce Table 2 in the paper.
 
-1. Clone `Toradocu` if you haven't already, then move to its folder:
+1. If you didn't already, clone `Toradocu` and move to its folder (ignore if you followed `Building Toradocu` task):
    ```
    git clone https://github.com/albertogoffi/toradocu.git
    cd toradocu
