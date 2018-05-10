@@ -48,11 +48,14 @@ These steps will run the experiments described in Section 5, and will produce Ta
    This takes about 4.5 minutes and creates file `results_toradocu.csv`. **TODO This is incoherent according to the mv command. Anyway if we rename the result file it must be changed also in latex script**
 
 
-Once all the CSV files with results are created, in the Toradocu folder run the command:
+Once all the CSV files with results are created, go back to master branch and run the script that produced the result table:
 ```
+git checkout master
 ./stats/latex.sh paper
 ```
-You can inspect file `accuracy-table.tex` in the `latex` folder to see the results of Table 2 of the paper.
+The script takes about 10 minutes to complete since it creates a fat jar containing `Toradocu` and all its dependencies in `toradocu/build/libs/toradocu-1.0-all.jar`.
+
+Once completed, you can inspect file `accuracy-table.tex` in the `latex` folder to see the results of Table 2 of the paper.
 
 P.S. Notice that OldToradocu and tComment have slightly different precision/recall values according to what we reported in our submission. We found a minor bug in our older script, we will update the results in the preparation of the camera ready.
 
@@ -66,20 +69,33 @@ A much easier way to verify how the integration between `Randoop` and `Toradocu`
 https://github.com/ariannab/toyproject.git
 
 
-# Running `Toradocu` on any class
+# Running Toradocu on any class
 
-You may wish to try Toradocu on a particular class you desire. In order to do so, you need to build the fat jar.
+You may wish to try Toradocu on a particular class you desire. 
 
-Clone the master branch of the Toradocu repository if you didn't already:
+If you haven't already reproduced the accuracy results you need to clone the `Toradocu` repository and build the fat jar with gradle:
 ```
 git clone https://github.com/albertogoffi/toradocu.git 
-```
-
-and build the jar using gradle:
-```
 cd toradocu
 ./gradlew shadowJar
-```
-This will create a jar containing `Toradocu` and all its dependencies in `toradocu/build/libs/toradocu-1.0-all.jar`. 
+``` 
 
-**TODO add command to execute Toradocu**
+A typical invocation of `Toradocu` on a class `MyClass` looks like this:
+
+java -jar jdoctor-1.0-all.jar \
+   --target-class mypackage.MyClass \
+   --source-dir project/src \
+   --class-dir project/bin 
+
+For example:
+
+java -jar build/libs/jdoctor-1.0-all.jar \
+--target-class org.apache.commons.collections4.map.LRUMap \
+--source-dir src/test/resources/src/commons-collections4-4.1-src/src/main/java \
+--class-dir src/test/resources/bin/commons-collections4-4.1.jar
+
+The terminal shows the output in a few seconds. It is formatted as JSON and 
+contains the produced conditions for every method in the class. For each
+category of tag the method's Javadoc declares (throwsTags, paramTags, returnTag)
+you find the comment (field "comment") and the related translation produced by 
+`Toradocu` (field "condition").
