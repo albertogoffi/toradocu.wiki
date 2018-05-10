@@ -8,8 +8,6 @@ This document uses `OldToradocu` for what the paper calls `Toradocu` instead, wh
 Toradocu requires `Java JDK 1.8` and `Python 2.7+`. 
 It has been tested on Ubuntu and macOS.
 
-**NOTE**: When you build `Toradocu` for the first time the build file will download the `Glove` models from our repository. This will take some time, as the models contain approximately 1GB of information.
-
 # Building Toradocu
 
 Clone the `Toradocu` repository and build the fat jar with gradle:
@@ -18,7 +16,9 @@ git clone https://github.com/albertogoffi/toradocu.git
 cd toradocu
 ./gradlew shadowJar
 ``` 
-This takes about 10 minutes to complete since it creates a jar containing `Toradocu` and all its dependencies in `toradocu/build/libs/toradocu-1.0-all.jar`.
+This creates a jar containing `Toradocu` and all its dependencies in `toradocu/build/libs/toradocu-1.0-all.jar`.
+
+**NOTE**: _When you build `Toradocu` for the first time the build file will download the `Glove` models from our repository. This will take some time, as the models contain approximately 1GB of information._
 
 # Reproduce accuracy experiment 
  
