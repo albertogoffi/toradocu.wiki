@@ -79,7 +79,7 @@ https://github.com/ariannab/toyproject.git
 
 First, follow the instructions for building Toradocu if you haven't already.
 
-To run Toradocu on a class `MyClass` of in a certain `project`:
+To run Toradocu on a class `MyClass` of a certain `project`:
 ```
 java -jar toradocu-1.0-all.jar \
    --target-class mypackage.MyClass \
