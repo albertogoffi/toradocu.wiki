@@ -81,7 +81,7 @@ First, follow the instructions for building Toradocu if you haven't already.
 
 To run Toradocu on a class `MyClass` of in a certain `project`:
 ```
-java -jar jdoctor-1.0-all.jar \
+java -jar toradocu-1.0-all.jar \
    --target-class mypackage.MyClass \
    --source-dir project/src \
    --class-dir project/bin 
@@ -89,7 +89,7 @@ java -jar jdoctor-1.0-all.jar \
 
 For example:
 ```
-java -jar build/libs/jdoctor-1.0-all.jar \
+java -jar build/libs/toradocu-1.0-all.jar \
 --target-class org.apache.commons.collections4.map.LRUMap \
 --source-dir src/test/resources/src/commons-collections4-4.1-src/src/main/java \
 --class-dir src/test/resources/bin/commons-collections4-4.1.jar
