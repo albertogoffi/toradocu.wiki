@@ -102,7 +102,7 @@ The table in section 6 of the paper is inferred by  manually comparing the logs.
 _Notice that between the ISSTA submission and the camera-ready deadline both Toradocu and Randoop improved a lot, as well as our experimental setup. In particular, Toradocu used to produce many false positives that were influencing Randoop results (especially project Commons-Math). For example, now Toradocu includes a compiler, so it cannot produce uncompilable specifications anymore. We thus re-run the experiments in a more careful way, and the new results will be included in section 6 of the camera-ready._
 
 ## Error-revealing test cases generated with Randoop+Toradocu
-While Toradocu couldn't help much on projects with scarce documentation such JGraphT or Graphstream, it helped finding errors in very well-documented project such as Guava and Commons-Collections. You find them in the `evaluation-log` files (following the links listed above), looking for the `toradocu` label.
+While Toradocu couldn't help much on projects with scarce documentation such JGraphT or Graphstream, it helped finding errors in very well-documented project such as Guava and Commons-Collections. You find them in the `evaluation-log` files (following the links listed above), looking for the `[toradocu]` label.
 
 ## Toy example
 A much easier way to verify how the integration between `Randoop` and `Toradocu` works is to run the tools on a toy example:
