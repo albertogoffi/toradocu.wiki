@@ -70,8 +70,7 @@ These instructions would allow you to reproduce the results reported in Section 
 
 https://gitlab.cs.washington.edu/randoop/toradocu-manual-evaluation-feb-2018.git
 
-The repository has a branch for each project under test. In the evaluation folder, you find the `randoop-only` and `randoop-toradocu` directories. Here we have a folder for each test case generated, and each of them is explained in the evaluation-log. You will notice that for each test case we have the label `true-failure` or `false-alarm`, and under the error we explain the reason for the label. 
-
+The repository has a branch for each project under test. 
 These are the direct link to all the tests and related logs:
 
 **Commons-Collections**
