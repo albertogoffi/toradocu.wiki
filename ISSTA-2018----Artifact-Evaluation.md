@@ -30,13 +30,13 @@ Run these commands in the `toradocu` folder.
    ```
    ./stats/precision_recall_summary.sh toradocu_semantics
    ```
-   This takes about 16 minutes and creates file `results_semantics.csv`.
+   This creates file `results_semantics.csv`.
 
 2. Run experiments with `@tComment` and produce its result file:
    ```
    ./stats/precision_recall_summary.sh tcomment
    ```
-   This takes about 5 minutes and creates file `results_tcomment.csv`.
+   This creates file `results_tcomment.csv`.
    Some of the tests fail, which is expected since tComment test suite oracles are the same of Toradocu. _This does not alter precision/recall numbers._ 
 
 <!-- 3. Run experiments with `Toradocu` without its semantic-matching component and produce its result file: **TODO we do not have this in the paper though. Remove it?**
@@ -53,7 +53,7 @@ Run these commands in the `toradocu` folder.
    ./precision_recall_summary.sh
    git checkout master
    ```
-   This takes about 4.5 minutes and creates file `results_toradocu-1.0.csv`. 
+   This creates file `results_toradocu-1.0.csv`. 
 
 Once all the CSV files with results are created, run the script that produces the result table:
 ```
