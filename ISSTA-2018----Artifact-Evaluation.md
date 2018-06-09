@@ -100,7 +100,7 @@ These are the direct link to all the tests and related logs:
 * [randoop-only](https://gitlab.cs.washington.edu/randoop/toradocu-manual-evaluation-feb-2018/tree/graphstream/graphstream/evaluation/phase1)
 * [randoop+toradocu](https://gitlab.cs.washington.edu/randoop/toradocu-manual-evaluation-feb-2018/tree/graphstream/graphstream/evaluation/phase2)
 
-The table in section 6 of the paper is inferred by  manually comparing the logs. To help ourselves, we add more labels: the `[toradocu]` label tells whether the test case is re-classified thanks to Toradocu's specifications, while `[seen-already]` means we already saw the test case during Randoop-only experiment. 
+The table in section 6 of the paper is inferred by  manually comparing the logs. To help ourselves, we added more labels: the `[toradocu]` label tells whether the test case is re-classified thanks to Toradocu's specifications, while `[seen-already]` means we already saw the test case during Randoop-only experiment. 
 
 A brief explanation of how the directories are organized:
 * each link listed above will lead you to a page with a set of folders and an `evaluation-log.md` file.
