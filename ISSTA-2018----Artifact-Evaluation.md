@@ -67,7 +67,7 @@ Once completed, you can inspect file `accuracy-table.tex` in the `latex` folder 
 
 # Reproduce Randoop and Randoop+Toradocu experiments
 
-**Note:** _between the ISSTA submission and the camera-ready deadline both Toradocu and Randoop improved a lot, as well as our experimental setup. In particular, Toradocu used to produce more false positives that were influencing Randoop results (especially project Commons-Math). For example, now Toradocu includes a compiler, so it cannot produce uncompilable specifications anymore. We thus re-run the experiments in a more careful way, and the new results will be included in section 6 of the camera-ready._
+**Note:** _between the ISSTA submission and the camera-ready deadline both Toradocu and Randoop improved a lot, as well as our experimental setup. In particular, Toradocu used to produce more false positives that were influencing Randoop results (especially project Commons-Math). For example, now Toradocu includes a compiler, so it cannot produce uncompilable specifications anymore. We have thus re-run the experiments in a more careful way, and the new results will be included in section 6 of the camera-ready._
 
 These instructions would allow you to reproduce the results reported in Section 6. However, keep in mind that it took us **several weeks of manual effort** to produce the results. We provide links to our repositories mainly for you to assess how we ran the evaluation process:
 
