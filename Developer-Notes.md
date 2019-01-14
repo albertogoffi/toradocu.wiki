@@ -198,7 +198,7 @@ automatically installed as soon as any Gradle task is executed.
 If a commit fails due to improper formatting in a source file, you can format your code
 according to the style guide using the following command:
 
-	./gradlew reformat
+	./gradlew goJF
 
 <!--
 LocalWords:  ARGS shadowJar Toradocu's org toradocu gradle JSON java dir src Foo json AbstractPrecisionRecallTestSuite concurrentHashMultisetTest TestCaseStats assertThat getPrecision closeTo getRecall pre google py file1 file2
